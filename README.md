@@ -1,0 +1,135 @@
+# Multi-principal element alloys
+
+## Foreword
+
+The purpose of this project is to answer three questions:
+
+- What is the relation between the melting point of the medium entropy alloy and those of individual elements?
+- What temperature should we use in Monte Carlo (MC) simulations in semi-grand canonical (SGC) ensemble? In other words, how does the selected temperature affect the chemical potential differences among elements?
+- What simulation cell size should we use in MC simulations in SGC ensemble? In other words, how does the cell size affect the chemical potential differences among elements?
+
+Please read the following journal articles to understand the melting point calculation and the MC simulations.
+
+- Shuozhi Xu, Wu-Rong Jian, Irene J. Beyerlein, [Ideal simple shear strengths of two HfNbTaTi-based quinary refractory multi-principal element alloys](http://dx.doi.org/10.1063/5.0116898), APL Mater. 10 (2022) 111107
+- Wu-Rong Jian, Zhuocheng Xie, Shuozhi Xu, Yanqing Su, Xiaohu Yao, Irene J. Beyerlein, [Effects of lattice distortion and chemical short-range order on the mechanisms of deformation in medium entropy alloy CoCrNi](http://dx.doi.org/10.1016/j.actamat.2020.08.044), Acta Mater. 199 (2020) 352--369
+- Daniel Utt, Alexander Stukowski, Karsten Albe, [Grain boundary structure and mobility in high-entropy alloys: A comparative molecular dynamics study on a Σ11 symmetrical tilt grain boundary in face-centered cubic CuNiCoFe](https://doi.org/10.1016/j.actamat.2019.12.031), Acta Mater. 186 (2020) 11--19
+- Saeed Zare Chavoshi, Shuozhi Xu, Saurav Goel, [Addressing the discrepancy of finding equilibrium melting point of silicon using MD simulations](http://dx.doi.org/10.1098/rspa.2017.0084), Proc. R. Soc. A 473 (2017) 20170084
+
+## LAMMPS
+
+LAMMPS on [OSCER](http://www.ou.edu/oscer.html) likely does not come with many packages. To build more packages into LAMMPS, please visit [this page](https://docs.lammps.org/Build_package.html).
+
+To finish this project, at least two packages are needed.
+
+- MANYBODY package. This is to use the manybody potential such as the embedded-atom method potential.
+- MC package. This is to generate materials with chemical short-range order at a given temperature. [This paper](http://dx.doi.org/10.1103/PhysRevB.85.184203) should be cited if one uses this package.
+
+Note: if you use sbatch files from [LAMMPSatOU](https://github.com/ANSHURAJ11/LAMMPSatOU), you may need to change the walltime (default: 12 hours) and/or number of cores (default: 16). For this project, I recommend
+
+	#SBATCH --time=200:00:00
+	#SBATCH --ntasks=32
+
+Please, each time you run a new type of simulation, create a new directory.
+
+Two MPEAs will be considered.
+
+## Melting point
+
+### CoCrNi
+
+Note: All files for calculations can be found in the `CoCrNi` directory in this GitHub repository, except the data files which can be [here](https://drive.google.com/drive/folders/13xaI274U-xIsBN8h_TY_eohsXxedEwFE?usp=sharing). The reason is that the data files are too large for GitHub.
+
+All data files are from [this paper](http://dx.doi.org/10.1016/j.actamat.2020.08.044).
+
+#### Random CoCrNi
+
+Run the simulation with files `lmp_mp.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first file can be found in the directory `melting_point/` in this GitHub repository.
+
+Once it is finished, you will find a file `avePE.out`. Plot its 2nd and 4th column as the _x_ and _y_ axes, respectively. It should look like one of the curves in Figure 2(b) of [this paper](http://dx.doi.org/10.1098/rspa.2017.0084).
+
+In line 7 of `lmp_mp.in`, the trial melting point is set as 1200 K.
+
+- If 1200 K is lower than the actual melting point, the curve you plot will decrease. Then increase the last number in line 7 and rerun the simulation.
+- If 1200 K is higher than the actual melting point, the curve you plot will increase. Then decrease the last number in line 7 and rerun the simulation.
+
+Repeat the steps above until you find the actual melting point, which should lead to a curve that neither increases nor decreases.
+
+Note: Save the data for each curve because eventually you will need to plot multiple curves like those in Figure 2(b) of [this paper](http://dx.doi.org/10.1098/rspa.2017.0084).
+
+#### CoCrNi with CSRO
+
+Follow the procedures above, except that
+
+- Use the data file `data.CoCrNi_gsfe_350KMDMC` instead
+- Change the word `random` to `350KMDMC` in line 18 of the file `lmp_mp.in`
+
+#### Pure metals
+
+Run the atomsk script, `atomsk_Ni.sh`, which can be found in `CoCrNi/pure_metals/` in this GitHub repository, to build a Ni structure named `data.Ni`, by
+
+	sh atomsk_Ni.sh
+
+Then use the data file and the same potential file to calculate its melting point.
+
+Then follow the same procedure to calculate the melting points of Co and Cr. Use `atomsk_Co.sh` and `atomsk_Cr.sh`.
+
+In each case, remember to modify `lmp_mp.in` accordingly.
+
+### MoNbTa
+
+#### Random MoNbTa
+
+Run the atomsk script, `atomsk_MoNbTa.sh`, which can be found in `MoNbTa/random/` in this GitHub repository, to build a random MoNbTa structure named `data.MoNbTa_random`.
+
+Then use files `lmp_mp.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point.
+
+Remember to modify `lmp_mp.in` accordingly.
+
+#### MoNbTa with CSRO
+
+Use files `lmp_mp.in`, `data.MoNbTa_CSRO`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point. The second file was generated from the [previous project](https://github.com/shuozhixu/Modelling_2024).
+
+Remember to modify `lmp_mp.in` accordingly.
+
+#### Pure metals
+
+Run the atomsk script, `atomsk_Mo.sh`, which can be found in `MoNbTa/pure_metals/` in this GitHub repository, to build a Mo structure named `data.Mo`, by
+
+	sh atomsk_Mo.sh
+
+Then use the data file and the same potential file to calculate its melting point.
+
+Then follow the same procedure to calculate the melting points of Nb and Ta. Use `atomsk_Nb.sh` and `atomsk_Ta.sh`.
+
+In each case, remember to modify `lmp_mp.in` accordingly.
+
+## MC simulation
+
+### CoCrNi
+
+Run MC simulations in SGC ensemble using `lmp_sgc.in` and `CoCrNi.lammps.eam`. The first file can be found in `CoCrNi/csro/` in this GitHub repository.
+
+Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar CoCrNi.
+
+#### Temperature effect
+
+The default temperature is 1500 K, set in line 2. Change it to another temperature and recalibrate the two chemical energy differences. How do they change with the temperature?
+
+#### Cell size effect
+
+The default cell size is 20, set in line 3. Change it to another size and recalibrate the two chemical energy differences. How do they change with the size?
+
+### MoNbTa
+
+Run MC simulations in SGC ensemble using `lmp_sgc.in` and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in `MoNbTa/csro/` in this GitHub repository.
+
+Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MoNbTa.
+
+Follow the procedures above to assess the temperature and cell size effects.
+
+## References
+
+If you use any files from this GitHub repository, please cite
+
+- Wu-Rong Jian, Zhuocheng Xie, Shuozhi Xu, Yanqing Su, Xiaohu Yao, Irene J. Beyerlein, [Effects of lattice distortion and chemical short-range order on the mechanisms of deformation in medium entropy alloy CoCrNi](http://dx.doi.org/10.1016/j.actamat.2020.08.044), Acta Mater. 199 (2020) 352--369
+- Saeed Zare Chavoshi, Shuozhi Xu, Saurav Goel, [Addressing the discrepancy of finding equilibrium melting point of silicon using MD simulations](http://dx.doi.org/10.1098/rspa.2017.0084), Proc. R. Soc. A 473 (2017) 20170084
