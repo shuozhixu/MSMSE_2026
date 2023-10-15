@@ -4,9 +4,9 @@
 
 The purpose of this project is to answer three questions:
 
-- What is the relation between the melting point of the medium entropy alloy and those of individual elements?
 - What temperature should we use in Monte Carlo (MC) simulations in semi-grand canonical (SGC) ensemble? In other words, how does the selected temperature affect the chemical potential differences among elements?
 - What simulation cell size should we use in MC simulations in SGC ensemble? In other words, how does the cell size affect the chemical potential differences among elements?
+- What is the relation between the melting point of the medium entropy alloy and those of individual elements?
 
 Please read the following journal articles to understand the melting point calculation and the MC simulations.
 
@@ -31,11 +31,43 @@ Note: if you use sbatch files from [LAMMPSatOU](https://github.com/ANSHURAJ11/LA
 
 Please, each time you run a new type of simulation, create a new directory.
 
-Two MPEAs will be considered.
+Three MPEAs, in face-centered cubic (FCC), body-centered cubic (BCC), and hexagonal close-packed (HCP) lattices, respectively, will be considered.
+
+## MC simulation
+
+### FCC CoCrNi
+
+Run MC simulations in SGC ensemble using `lmp_sgc.in` and `CoCrNi.lammps.eam`. The first file can be found in `CoCrNi/csro/` in this GitHub repository.
+
+Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar CoCrNi.
+
+#### Temperature effect
+
+The default temperature is 1500 K, set in line 2. Change it to another temperature and recalibrate the two chemical energy differences. How do they change with the temperature? Should the temperature be sufficiently high for the two chemical energy differences to converge? If yes, how high should the temperature be? For example, half the melting point?
+
+#### Cell size effect
+
+The default cell size is 20, set in line 3. Change it to another size and recalibrate the two chemical energy differences. How do they change with the size?
+
+### BCC MoNbTa
+
+Run MC simulations in SGC ensemble using `lmp_sgc.in` and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in `MoNbTa/csro/` in this GitHub repository.
+
+Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MoNbTa.
+
+Follow the procedures above to assess the temperature and cell size effects.
+
+### HCP HfTiZr
+
+Run MC simulations in SGC ensemble using `lmp_sgc.in` and `HfTiZr_Mubassira2024.eam.alloy`. The first file can be found in `HfTiZr/csro/` in this GitHub repository.
+
+Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar HfTiZr.
+
+Follow the procedures above to assess the temperature and cell size effects.
 
 ## Melting point
 
-### CoCrNi
+### FCC CoCrNi
 
 Note: All files for calculations can be found in the `CoCrNi` directory in this GitHub repository, except the data files which can be [here](https://drive.google.com/drive/folders/13xaI274U-xIsBN8h_TY_eohsXxedEwFE?usp=sharing). The reason is that the data files are too large for GitHub.
 
@@ -79,7 +111,7 @@ Note: In pure metals, Co has an HCP lattice while Cr has a BCC lattice, and so t
 
 To answer this question, please use `atomsk_Co_FCC.sh` and `atomsk_Cr_FCC.sh` to generate data files `data.Co_FCC` and `data.Cr_FCC`, respectively, and recalculate the melting points.
 
-### MoNbTa
+### BCC MoNbTa
 
 #### Random MoNbTa
 
@@ -107,29 +139,35 @@ Then follow the same procedure to calculate the melting points of Nb and Ta. Use
 
 In each case, remember to modify `lmp_mp.in` accordingly.
 
-## MC simulation
+### HCP HfTiZr
 
-### CoCrNi
+#### Random HfTiZr
 
-Run MC simulations in SGC ensemble using `lmp_sgc.in` and `CoCrNi.lammps.eam`. The first file can be found in `CoCrNi/csro/` in this GitHub repository.
+Run the atomsk script, `atomsk_HfTiZr.sh`, which can be found in `HfTiZr/random/` in this GitHub repository, to build a random HfTiZr structure named `data.HfTiZr_random`.
 
-Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar CoCrNi.
+Then use files `lmp_mp.in`, `data.HfTiZr_random`, and `HfTiZr_Mubassira2024.eam.alloy` to calculate its melting point.
 
-#### Temperature effect
+Remember to modify `lmp_mp.in` accordingly.
 
-The default temperature is 1500 K, set in line 2. Change it to another temperature and recalibrate the two chemical energy differences. How do they change with the temperature? Should the temperature be sufficiently high for the two chemical energy differences to converge? If yes, how high should the temperature be? For example, half the melting point?
+#### HfTiZr with CSRO
 
-#### Cell size effect
+Use files `lmp_mp.in`, `data.HfTiZr_CSRO`, and `HfTiZr_Mubassira2024.eam.alloy` to calculate its melting point.
 
-The default cell size is 20, set in line 3. Change it to another size and recalibrate the two chemical energy differences. How do they change with the size?
+Remember to modify the first file `lmp_mp.in` accordingly.
 
-### MoNbTa
+The second file can be generated following the [previous project](https://github.com/shuozhixu/Modelling_2024). Remember to modify the files used there wherever necessary.
 
-Run MC simulations in SGC ensemble using `lmp_sgc.in` and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in `MoNbTa/csro/` in this GitHub repository.
+#### Pure metals
 
-Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MoNbTa.
+Run the atomsk script, `atomsk_Hf.sh`, which can be found in `HfTiZr/pure_metals/` in this GitHub repository, to build a Mo structure named `data.Hf`, by
 
-Follow the procedures above to assess the temperature and cell size effects.
+	sh atomsk_Hf.sh
+
+Then use the data file and the same potential file to calculate its melting point.
+
+Then follow the same procedure to calculate the melting points of Ti and Zr. Use `atomsk_Ti.sh` and `atomsk_Zr.sh`.
+
+In each case, remember to modify `lmp_mp.in` accordingly.
 
 ## References
 
