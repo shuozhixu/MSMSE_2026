@@ -75,6 +75,10 @@ Then follow the same procedure to calculate the melting points of Co and Cr. Use
 
 In each case, remember to modify `lmp_mp.in` accordingly.
 
+Note: In pure metals, Co has an HCP lattice while Cr has a BCC lattice, and so the two `atomsk_*.sh` files built corresponding structures. However, Co and Cr take the FCC lattice in CoCrNi. So if we start our simulations with the FCC Co and FCC Cr, will the identified melting point change?
+
+To answer this question, please use `atomsk_Co_FCC.sh` and `atomsk_Cr_FCC.sh` to generate data files `data.Co_FCC` and `data.Cr_FCC`, respectively, and recalculate the melting points.
+
 ### MoNbTa
 
 #### Random MoNbTa
@@ -113,7 +117,7 @@ Then determine the two chemical energy differences you provide in lines 10 and 1
 
 #### Temperature effect
 
-The default temperature is 1500 K, set in line 2. Change it to another temperature and recalibrate the two chemical energy differences. How do they change with the temperature?
+The default temperature is 1500 K, set in line 2. Change it to another temperature and recalibrate the two chemical energy differences. How do they change with the temperature? Should the temperature be sufficiently high for the two chemical energy differences to converge? If yes, how high should the temperature be? For example, half the melting point?
 
 #### Cell size effect
 
