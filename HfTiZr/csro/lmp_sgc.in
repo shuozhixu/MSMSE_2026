@@ -1,0 +1,63 @@
+# general variables
+variable	temperature equal 1500 #change this to the temperature of interest
+variable	size equal 20 #change this to the cell size of interest
+variable	nMDMC equal 30000 
+
+# variables for 'fix atom/swap'
+variable        nMD equal 20
+variable        swapsPerMD equal atoms/4
+variable    seed equal round(random(1,100000000,71354269))
+variable	MUTi equal -0.021
+variable	MUZr equal 0.32
+
+# general settings
+units		metal
+atom_style	atomic
+
+# set up structure
+boundary	p p p
+lattice		hcp 3.15
+region		box block 0 ${size}  0 ${size}  0 ${size}
+create_box	3 box
+create_atoms	1 box
+reset_timestep	0
+timestep	0.0025
+
+# set up interaction
+pair_style eam/alloy
+pair_coeff * * HfTiZr_Zhou04.eam.alloy Hf Ti Zr #change to proper elements
+
+# change these masses accordingly
+mass 1  58.69 
+mass 2  58.93 
+mass 3  51.996 
+
+# initialize velocities
+#variable	double_temp equal ${temperature}*2
+velocity	all create temperature 32456781 dist gaussian #choose a random number
+
+# what and how to run
+fix 1 all npt temp ${temperature} ${temperature} 0.1 iso 0 0 0.5
+fix 2 all atom/swap ${nMD} ${swapsPerMD} ${seed} ${temperature} semi-grand yes types 1 2 3 mu 0 ${MUTi} ${MUZr}
+
+# set up output
+thermo		10
+thermo_style	custom step cpu temp atoms etotal  pe ke  press lx ly lz f_2[1] f_2[2]		
+thermo_modify	flush yes
+dump 		1 all custom 1000 sgc.*.dump id type x y z
+
+run             ${nMDMC}
+
+group Hf type 1
+group Ti type 2
+group Zr type 3
+#group Fe type 3
+#group Cu type 4
+
+variable fHf equal count(Hf)/atoms
+variable fTi equal count(Ti)/atoms
+variable fZr equal count(Zr)/atoms
+#variable fFe equal count(Fe)/atoms
+#variable fCu equal count(Cu)/atoms
+
+print "${MUTi} ${MUZr} ${fHf} ${fTi} ${fXr}" append statistics.dat
