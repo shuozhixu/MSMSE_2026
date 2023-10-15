@@ -25,7 +25,7 @@ timestep	0.0025
 
 # set up interaction
 pair_style eam/alloy
-pair_coeff * * HfTiZr_Xu2024.eam.alloy Hf Ti Zr #change to proper elements
+pair_coeff * * HfTiZr_Mubassira2024.eam.alloy Hf Ti Zr #change to proper elements
 
 # change these masses accordingly
 mass 1  58.69 
