@@ -27,7 +27,7 @@ To finish this project, at least two packages are needed.
 Note: if you use sbatch files from [LAMMPSatOU](https://github.com/ANSHURAJ11/LAMMPSatOU), you may need to change the walltime (default: 12 hours) and/or number of cores (default: 16). For this project, I recommend
 
 	#SBATCH --time=200:00:00
-	#SBATCH --ntasks=32
+	#SBATCH --ntasks=64
 
 Please, each time you run a new type of simulation, create a new directory.
 
@@ -155,7 +155,7 @@ Use files `lmp_mp.in`, `data.HfTiZr_CSRO`, and `HfTiZr_Mubassira2024.eam.alloy` 
 
 Remember to modify the first file `lmp_mp.in` accordingly.
 
-The second file can be generated following the [previous project](https://github.com/shuozhixu/Modelling_2024). Remember to modify the files used there wherever necessary.
+The second file can be generated after running a hybrid MD/MC simulation using `lmp_vcsgc.in`, `data.Hf`, and `HfTiZr_Mubassira2024.eam.alloy`. The first file is in `HfTiZr/csro/` in this GitHub repository while the second one can be obtained by running `sh atomsk_Hf.sh`, see below. Following the procedures mentioned in the [previous project](https://github.com/shuozhixu/Modelling_2024) for MoNbTa with CSRO. Remember to modify the files used there wherever necessary.
 
 #### Pure metals
 
