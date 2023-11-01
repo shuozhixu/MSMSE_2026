@@ -67,11 +67,11 @@ Follow the procedures above to assess the temperature and cell size effects.
 
 ## Melting point
 
-### FCC CoCrNi
+### FCC CoCrNi (<span style="color:red">Mahshad</span>)
 
-Note: All files for calculations can be found in the `CoCrNi` directory in this GitHub repository, except the data files which can be [here](https://drive.google.com/drive/folders/13xaI274U-xIsBN8h_TY_eohsXxedEwFE?usp=sharing). The reason is that the data files are too large for GitHub.
+All files for calculations can be found in the `CoCrNi` directory in this GitHub repository.
 
-All data files are from [this paper](http://dx.doi.org/10.1016/j.actamat.2020.08.044).
+All data files are from [this paper](http://dx.doi.org/10.1016/j.actamat.2020.08.044). 
 
 #### Random CoCrNi
 
@@ -111,7 +111,7 @@ Note: In pure metals, Co has an HCP lattice while Cr has a BCC lattice, and so t
 
 To answer this question, please use `atomsk_Co_FCC.sh` and `atomsk_Cr_FCC.sh` to generate data files `data.Co_FCC` and `data.Cr_FCC`, respectively, and recalculate the melting points.
 
-### BCC MoNbTa
+### BCC MoNbTa (<span style="color:red">Anshu</span>)
 
 #### Random MoNbTa
 
@@ -123,7 +123,7 @@ Remember to modify `lmp_mp.in` accordingly.
 
 #### MoNbTa with CSRO
 
-Use files `lmp_mp.in`, `data.MoNbTa_CSRO`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point. The second file was generated from the [previous project](https://github.com/shuozhixu/Modelling_2024).
+Use files `lmp_mp.in`, `data.MoNbTa_CSRO`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point. The second file was generated from [a previous project](https://github.com/shuozhixu/Modelling_2024).
 
 Remember to modify `lmp_mp.in` accordingly.
 
