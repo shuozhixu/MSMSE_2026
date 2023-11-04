@@ -59,7 +59,7 @@ Follow the procedures above to assess the temperature and cell size effects.
 
 ### HCP HfTiZr
 
-Run MC simulations in SGC ensemble using `lmp_sgc.in` and `HfTiZr_Mubassira2024.eam.alloy`. The first file can be found in `HfTiZr/csro/` in this GitHub repository.
+Run MC simulations in SGC ensemble using `lmp_sgc.in` and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in `HfTiZr/csro/` in this GitHub repository while the second file can be found in [another GitHub repository](https://github.com/shuozhixu/APLmater_2022).
 
 Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar HfTiZr.
 
@@ -145,17 +145,17 @@ In each case, remember to modify `lmp_mp.in` accordingly.
 
 Run the atomsk script, `atomsk_HfTiZr.sh`, which can be found in `HfTiZr/random/` in this GitHub repository, to build a random HfTiZr structure named `data.HfTiZr_random`.
 
-Then use files `lmp_mp.in`, `data.HfTiZr_random`, and `HfTiZr_Mubassira2024.eam.alloy` to calculate its melting point.
+Then use files `lmp_mp.in`, `data.HfTiZr_random`, and `HfNbTaTiZr_Xu2022.eam.alloy` to calculate its melting point.
 
 Remember to modify `lmp_mp.in` accordingly.
 
 #### HfTiZr with CSRO
 
-Use files `lmp_mp.in`, `data.HfTiZr_CSRO`, and `HfTiZr_Mubassira2024.eam.alloy` to calculate its melting point.
+Use files `lmp_mp.in`, `data.HfTiZr_CSRO`, and `HfNbTaTiZr_Xu2022.eam.alloy` to calculate its melting point.
 
 Remember to modify the first file `lmp_mp.in` accordingly.
 
-The second file can be generated after running a hybrid MD/MC simulation using `lmp_vcsgc.in`, `data.Hf`, and `HfTiZr_Mubassira2024.eam.alloy`. The first file is in `HfTiZr/csro/` in this GitHub repository while the second one can be obtained by running `sh atomsk_Hf.sh`, see below. Following the procedures mentioned in the [previous project](https://github.com/shuozhixu/Modelling_2024) for MoNbTa with CSRO. Remember to modify the files used there wherever necessary.
+The second file can be generated after running a hybrid MD/MC simulation using `lmp_vcsgc.in`, `data.Hf`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file is in `HfTiZr/csro/` in this GitHub repository while the second one can be obtained by running `sh atomsk_Hf.sh`, see below. Following the procedures mentioned in the [previous project](https://github.com/shuozhixu/Modelling_2024) for MoNbTa with CSRO. Remember to modify the files used there wherever necessary.
 
 #### Pure metals
 
