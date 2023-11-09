@@ -7,9 +7,9 @@ c=4.98
 
 atomsk --create hcp $a $c Hf orient [0001] [2-310] [-1-230] -duplicate 19 12 6 Hf.cfg
 
-atomsk Hf.cfg -select random 19152 Hf -sub Hf Ti HfTi.cfg
+atomsk Hf.cfg -select random 33.33% Hf -sub Hf Ti HfTi.cfg
 
-atomsk HfTi.cfg -select random 19152 Hf -sub Hf Zr data.HfTiZr_random.cfg lmp
+atomsk HfTi.cfg -select random 50% Hf -sub Hf Zr data.HfTiZr_random.cfg lmp
 
 mv data.HfTiZr_random.lmp data.HfTiZr_random
 

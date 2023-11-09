@@ -69,9 +69,7 @@ Follow the procedures above to assess the temperature and cell size effects.
 
 ### FCC CoCrNi (<span style="color:red">Mahshad</span>)
 
-All files for calculations can be found in the `CoCrNi` directory in this GitHub repository.
-
-All data files are from [this paper](http://dx.doi.org/10.1016/j.actamat.2020.08.044). 
+All data files are from [this paper](http://dx.doi.org/10.1016/j.actamat.2020.08.044).
 
 #### Random CoCrNi
 
@@ -92,8 +90,8 @@ Note: Save the data for each curve because eventually you will need to plot mult
 
 Follow the procedures above, except that
 
-- Use the data file `data.CoCrNi_gsfe_350KMDMC` instead
-- Change the word `random` to `350KMDMC` in line 18 of the file `lmp_mp.in`
+- Use the data file `data.CoCrNi_gsfe_350K` instead
+- Change the word `random` to `350K` in line 18 of the file `lmp_mp.in`
 
 #### Pure metals
 
@@ -113,17 +111,20 @@ To answer this question, please use `atomsk_Co_FCC.sh` and `atomsk_Cr_FCC.sh` to
 
 ### BCC MoNbTa (<span style="color:red">Anshu</span>)
 
+All data files are from [a previous project](https://github.com/shuozhixu/Modelling_2024).
+
 #### Random MoNbTa
 
-Run the atomsk script, `atomsk_MoNbTa.sh`, which can be found in `MoNbTa/random/` in this GitHub repository, to build a random MoNbTa structure named `data.MoNbTa_random`.
+Run the simulations with files `lmp_mp.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point.
 
-Then use files `lmp_mp.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point.
+Make the following two changes in the file `lmp_mp.in`:
 
-Remember to modify `lmp_mp.in` accordingly.
+- line 18. Use the correct data file name
+- line 24. Change it to `pair_coeff * * CrMoNbTaVW_Xu2022.eam.alloy Mo Nb Ta`
 
 #### MoNbTa with CSRO
 
-Use files `lmp_mp.in`, `data.MoNbTa_CSRO`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point. The second file was generated from [a previous project](https://github.com/shuozhixu/Modelling_2024).
+Use files `lmp_mp.in`, `data.MoNbTa_CSRO`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point.
 
 Remember to modify `lmp_mp.in` accordingly.
 
