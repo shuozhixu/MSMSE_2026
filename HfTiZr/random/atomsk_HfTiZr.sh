@@ -5,7 +5,7 @@ rm -f *.lmp data.*
 a=3.15
 c=4.98
 
-atomsk --create hcp $a $c Hf orient [0001] [2-310] [-1-230] -duplicate 19 12 6 Hf.cfg
+atomsk --create hcp $a $c Hf orient [0001] [2-310] [-1-230] -duplicate 16 10 5 Hf.cfg
 
 atomsk Hf.cfg -select random 33.33% Hf -sub Hf Ti HfTi.cfg
 
