@@ -53,7 +53,7 @@ The default cell size is 20, set in line 3. Change it to another size and recali
 
 ### BCC MoNbTa
 
-Run MC simulations in SGC ensemble using `lmp_sgc.in` and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in `MoNbTa/csro/` in this GitHub repository.
+Run MC simulations in SGC ensemble using `lmp_sgc.in` and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in `MoNbTa/csro/` in this GitHub repository. The second file can be found in [another GitHub repository](https://github.com/shuozhixu/CMS_2022).
 
 Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MoNbTa.
 
@@ -117,7 +117,7 @@ All data files are from [a previous project](https://github.com/shuozhixu/Modell
 
 #### Random MoNbTa
 
-Run the simulations with files `lmp_mp.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point.
+Run the simulations with files `lmp_mp.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point. The third file can be found in [another GitHub repository](https://github.com/shuozhixu/CMS_2022).
 
 Make the following two changes in the file `lmp_mp.in`:
 
