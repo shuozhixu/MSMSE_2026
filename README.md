@@ -69,7 +69,7 @@ Follow the procedures above to assess the temperature and cell size effects.
 
 ## Melting point
 
-### FCC CoCrNi (<span style="color:red">Mahshad</span>)
+### FCC CoCrNi (Mahshad)
 
 All data files are from [this paper](http://dx.doi.org/10.1016/j.actamat.2020.08.044).
 
@@ -111,7 +111,7 @@ Note: In pure metals, Co has an HCP lattice while Cr has a BCC lattice, and so t
 
 To answer this question, please use `atomsk_Co_FCC.sh` and `atomsk_Cr_FCC.sh` to generate data files `data.Co_FCC` and `data.Cr_FCC`, respectively, and recalculate the melting points.
 
-### BCC MoNbTa (<span style="color:red">Anshu</span>)
+### BCC MoNbTa (Anshu)
 
 All data files are from [a previous project](https://github.com/shuozhixu/Modelling_2024).
 
