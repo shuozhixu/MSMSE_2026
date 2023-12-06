@@ -24,8 +24,6 @@ To finish this project, at least two packages are needed.
 - MANYBODY package. This is to use the manybody potential such as the embedded-atom method potential.
 - MC package. This is to generate materials with chemical short-range order at a given temperature. [This paper](http://dx.doi.org/10.1103/PhysRevB.85.184203) should be cited if one uses this package.
 
-
-
 Note: if you use sbatch files from [LAMMPSatOU](https://github.com/ANSHURAJ11/LAMMPSatOU), you may need to change the walltime (default: 12 hours) and/or number of cores (default: 16). For this project, I recommend
 
 	#SBATCH --time=200:00:00
@@ -75,7 +73,7 @@ All data files are from [this paper](http://dx.doi.org/10.1016/j.actamat.2020.08
 
 #### Random CoCrNi
 
-Run the simulation with files `lmp_mp.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first file can be found in the directory `melting_point/` in this GitHub repository.
+Run the simulation with files `lmp_mp.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first file can be found in the directory `melting_point/`, while the other two files can be in the directory `CoCrNi/`, both in this GitHub repository.
 
 Once it is finished, you will find a file `avePE.out`. Plot its 2nd and 4th column as the _x_ and _y_ axes, respectively. It should look like one of the curves in Figure 2(b) of [this paper](http://dx.doi.org/10.1098/rspa.2017.0084).
 
@@ -117,7 +115,7 @@ All data files are from [a previous project](https://github.com/shuozhixu/Modell
 
 #### Random MoNbTa
 
-Run the simulations with files `lmp_mp.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point. The third file can be found in [another GitHub repository](https://github.com/shuozhixu/CMS_2022).
+Run the simulations with files `lmp_mp.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point. The first two files can be in the directory `MoNbTa/` in this GitHub repository, while the third file can be found in [another GitHub repository](https://github.com/shuozhixu/CMS_2022).
 
 Make the following two changes in the file `lmp_mp.in`:
 
