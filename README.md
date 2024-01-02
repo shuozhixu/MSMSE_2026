@@ -93,6 +93,8 @@ Follow the procedures above, except that
 - Use the data file `data.CoCrNi_gsfe_350K` instead
 - Change the word `random` to `350K` in line 18 of the file `lmp_mp.in`
 
+Note: the CSRO structure was annealed at 350 K.
+
 #### Pure metals
 
 Run the atomsk script, `atomsk_Ni.sh`, which can be found in `CoCrNi/pure_metals/` in this GitHub repository, to build a Ni structure named `data.Ni`, by
@@ -128,6 +130,8 @@ Use files `lmp_mp.in`, `data.MoNbTa_CSRO`, and `CrMoNbTaVW_Xu2022.eam.alloy` to 
 
 Remember to modify `lmp_mp.in` accordingly.
 
+Note: the CSRO structure was annealed at 300 K.
+
 #### Pure metals
 
 Run the atomsk script, `atomsk_Mo.sh`, which can be found in `MoNbTa/pure_metals/` in this GitHub repository, to build a Mo structure named `data.Mo`, by
@@ -157,6 +161,8 @@ Use files `lmp_mp.in`, `data.HfTiZr_CSRO`, and `HfNbTaTiZr_Xu2022.eam.alloy` to 
 Remember to modify the first file `lmp_mp.in` accordingly.
 
 The second file can be generated after running a hybrid MD/MC simulation using `lmp_vcsgc.in`, `data.Hf`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file is in `HfTiZr/csro/` in this GitHub repository while the second one can be obtained by running `sh atomsk_Hf.sh`, see below. Following the procedures mentioned in the [previous project](https://github.com/shuozhixu/Modelling_2024) for MoNbTa with CSRO. Remember to modify the files used there wherever necessary.
+
+Note: the CSRO structure was annealed at 300 K.
 
 #### Pure metals
 
