@@ -60,4 +60,4 @@ variable fZr equal count(Zr)/atoms
 #variable fFe equal count(Fe)/atoms
 #variable fCu equal count(Cu)/atoms
 
-print "${MUTi} ${MUZr} ${fHf} ${fTi} ${fXr}" append statistics.dat
+print "${MUTi} ${MUZr} ${fHf} ${fTi} ${fZr}" append statistics.dat
