@@ -8,6 +8,10 @@ The purpose of this project is to answer three questions:
 - What simulation cell size should we use in MC simulations in SGC ensemble? In other words, how does the cell size affect the chemical potential differences among elements?
 - What is the relation between the melting point of the medium entropy alloy and those of individual elements?
 
+The first question was also asked by [Brink et al.](https://doi.org/10.1103/PhysRevB.94.224203) who wrote, for a CoCuFeNi system,
+
+"We performed this investigation at 800 K because this makes it easier to find a miscible alloy: The _TS_ term due to chemical disorder dominates the thermodynamics of the system. This is a reasonable facsimile of the experimental synthesis, which often starts from the melt. If this alloy, and HEAs in general, are still miscible at lower temperatures –– or if they are simply kinetically trapped during quenching –– is an important unsolved question which lies beyond the scope of this work."
+
 Please read the following journal articles to understand the melting point calculation and the MC simulations.
 
 - Shuozhi Xu, Wu-Rong Jian, Irene J. Beyerlein, [Ideal simple shear strengths of two HfNbTaTi-based quinary refractory multi-principal element alloys](http://dx.doi.org/10.1063/5.0116898), APL Mater. 10 (2022) 111107
