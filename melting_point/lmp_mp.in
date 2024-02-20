@@ -72,7 +72,7 @@ fix		nvt1 solidup1 nvt temp ${trialmp} ${trialmp} 0.1
 fix		nvt11 soliddown1 nvt temp ${trialmp} ${trialmp} 0.1
 fix		nvt2 liquid1 nvt temp ${trialmp} ${liquidt} 0.1
 
-run		100000
+run		500000
 reset_timestep    0
 unfix		nvt2
 
