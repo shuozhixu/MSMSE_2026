@@ -26,7 +26,7 @@ LAMMPS on [OSCER](http://www.ou.edu/oscer.html) likely does not come with many p
 To finish this project, at least two packages are needed.
 
 - MANYBODY package. This is to use the manybody potential such as the embedded-atom method potential.
-- MC package. This is to generate materials with chemical short-range order at a given temperature. [This paper](http://dx.doi.org/10.1103/PhysRevB.85.184203) should be cited if one uses this package.
+- MC package. This is to generate materials with chemical short-range order at a given temperature. [This paper](http://dx.doi.org/10.1103/PhysRevB.85.184203) and [this paper](https://doi.org/10.1103/PhysRevB.86.134204) should be cited if one uses this package.
 
 Note: if you use sbatch files from [LAMMPSatOU](https://github.com/ANSHURAJ11/LAMMPSatOU), you may need to change the walltime (default: 12 hours) and/or number of cores (default: 16). For this project, I recommend
 
