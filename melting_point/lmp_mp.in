@@ -3,7 +3,7 @@ atom_style	atomic
 dimension	  3
 boundary	p p p 
 
-variable liquidt equal 4000
+variable liquidt equal 3500
 variable trialmp equal 1200
 
 #variable latparam equal 5.4653
