@@ -77,7 +77,7 @@ Data files for the two alloys are from [this paper](http://dx.doi.org/10.1016/j.
 
 #### Random CoCrNi
 
-Run the simulation with files `lmp_mp.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The  last two files can be in the directory `CoCrNi/` in this GitHub repository.
+Run the simulation with files `lmp_mp.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The  first two files can be in the directory `CoCrNi/` in this GitHub repository.
 
 Once it is finished, you will find a file `avePE.out`. Plot its 2nd and 4th column as the _x_ and _y_ axes, respectively. It should look like one of the curves in Figure 2(b) of [this paper](http://dx.doi.org/10.1098/rspa.2017.0084).
 
