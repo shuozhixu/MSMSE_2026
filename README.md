@@ -21,19 +21,17 @@ Please read the following journal articles to understand the melting point calcu
 
 ## LAMMPS
 
-LAMMPS on [OSCER](http://www.ou.edu/oscer.html) likely does not come with many packages. To build more packages into LAMMPS, please visit [this page](https://docs.lammps.org/Build_package.html).
-
-To finish this project, at least two packages are needed.
+LAMMPS on [OSCER](http://www.ou.edu/oscer.html) likely does not come with many packages. To finish this project, at least two packages are needed:
 
 - MANYBODY package. This is to use the manybody potential such as the embedded-atom method potential.
 - MC package. This is to generate materials with chemical short-range order at a given temperature. [This paper](http://dx.doi.org/10.1103/PhysRevB.85.184203) and [this paper](https://doi.org/10.1103/PhysRevB.86.134204) should be cited if one uses this package.
+
+To build LAMMPS with these two packages, please refer to [another project](https://github.com/shuozhixu/Modelling_2024).
 
 Note: if you use sbatch files from [LAMMPSatOU](https://github.com/ANSHURAJ11/LAMMPSatOU), you may need to change the walltime (default: 12 hours) and/or number of cores (default: 16). For this project, I recommend
 
 	#SBATCH --time=200:00:00
 	#SBATCH --ntasks=64
-
-Please, each time you run a new type of simulation, create a new directory.
 
 Three MPEAs, in face-centered cubic (FCC), body-centered cubic (BCC), and hexagonal close-packed (HCP) lattices, respectively, will be considered.
 
@@ -41,17 +39,17 @@ Three MPEAs, in face-centered cubic (FCC), body-centered cubic (BCC), and hexago
 
 ### FCC CoCrNi
 
-Run MC simulations in SGC ensemble using `lmp_sgc.in` and `CoCrNi.lammps.eam`. The first file can be found in `CoCrNi/csro/` in this GitHub repository.
+Run MC simulations in SGC ensemble using `lmp_sgc.in` and `CoCrNi.lammps.eam`. The first file can be found in `CoCrNi/csro` in this GitHub repository while the second file can be found in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
 
 Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar CoCrNi.
 
 #### Temperature effect
 
-The default temperature is 1500 K, set in line 2. Change it to another temperature and recalibrate the two chemical energy differences. How do they change with the temperature? Should the temperature be sufficiently high for the two chemical energy differences to converge? If yes, how high should the temperature be? For example, half the melting point?
+The default temperature is 1500 K, set in line 2 of `lmp_sgc.in`. Change it to another temperature and recalibrate the two chemical energy differences. How do they change with the temperature? Should the temperature be sufficiently high for the two chemical energy differences to converge? If yes, how high should the temperature be? For example, half the melting point?
 
 #### Cell size effect
 
-The default cell size is 20, set in line 3. Change it to another size and recalibrate the two chemical energy differences. How do they change with the size?
+The default cell size is 20, set in line 3 of `lmp_sgc.in`. Change it to another size and recalibrate the two chemical energy differences. How do they change with the size?
 
 ### BCC MoNbTa
 
@@ -71,15 +69,15 @@ Follow the procedures above to assess the temperature and cell size effects.
 
 ## Melting point
 
-Here, the melting point of a material is calculated using the [liquid-solid coexistence method](https://doi.org/10.1063/5.0101548).
+Here, the melting point of a material is calculated using the [liquid-solid coexistence method](https://doi.org/10.1063/5.0101548). The input file `lmp_mp.in` can be found in the directory `melting_point/` in this GitHub repository. Value of `liquidt`, set in line 6, may be lowered if a material is found to be break up during a simulation.
 
 ### FCC CoCrNi
 
-All data files are from [this paper](http://dx.doi.org/10.1016/j.actamat.2020.08.044).
+Data files for the two alloys are from [this paper](http://dx.doi.org/10.1016/j.actamat.2020.08.044).
 
 #### Random CoCrNi
 
-Run the simulation with files `lmp_mp.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first file can be found in the directory `melting_point/`, while the other two files can be in the directory `CoCrNi/`, both in this GitHub repository.
+Run the simulation with files `lmp_mp.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The  last two files can be in the directory `CoCrNi/` in this GitHub repository.
 
 Once it is finished, you will find a file `avePE.out`. Plot its 2nd and 4th column as the _x_ and _y_ axes, respectively. It should look like one of the curves in Figure 2(b) of [this paper](http://dx.doi.org/10.1098/rspa.2017.0084).
 
@@ -113,17 +111,15 @@ Then follow the same procedure to calculate the melting points of Co and Cr. Use
 
 In each case, remember to modify `lmp_mp.in` accordingly.
 
-Note: In pure metals, Co has an HCP lattice while Cr has a BCC lattice, and so the two `atomsk_*.sh` files built corresponding structures. However, Co and Cr take the FCC lattice in CoCrNi. So if we start our simulations with the FCC Co and FCC Cr, will the identified melting point change?
-
-To answer this question, please use `atomsk_Co_FCC.sh` and `atomsk_Cr_FCC.sh` to generate data files `data.Co_FCC` and `data.Cr_FCC`, respectively, and recalculate the melting points.
+Note: In pure metals, Co has an HCP lattice while Cr has a BCC lattice, and so the two `atomsk_*.sh` files build corresponding lattices. However, Co and Cr take the FCC lattice in CoCrNi. We then use `atomsk_Co_FCC.sh` and `atomsk_Cr_FCC.sh` to generate data files `data.Co_FCC` and `data.Cr_FCC`, respectively, and recalculate the melting points. Finally, for the same metal, we take the average melting points of the two lattices as the melting point of this metal.
 
 ### BCC MoNbTa
 
-All data files are from [a previous project](https://github.com/shuozhixu/Modelling_2024).
+Data files for the two alloys are from [a previous project](https://github.com/shuozhixu/Modelling_2024).
 
 #### Random MoNbTa
 
-Run the simulations with files `lmp_mp.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point. The first two files can be in the directory `MoNbTa/` in this GitHub repository, while the third file can be found in [another GitHub repository](https://github.com/shuozhixu/CMS_2022).
+Run the simulations with files `lmp_mp.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point. The second file can be found in the directory `MoNbTa/` in this GitHub repository.
 
 Make the following two changes in the file `lmp_mp.in`:
 
@@ -146,11 +142,13 @@ Run the atomsk script, `atomsk_Mo.sh`, which can be found in `MoNbTa/pure_metals
 
 Then use the data file and the same potential file to calculate its melting point.
 
-Then follow the same procedure to calculate the melting points of Nb and Ta. Use `atomsk_Nb.sh` and `atomsk_Ta.sh`.
+Follow the same procedure to calculate the melting points of Nb and Ta. Use `atomsk_Nb.sh` and `atomsk_Ta.sh`.
 
-In each case, remember to modify `lmp_mp.in` accordingly.
+In each case, modify `lmp_mp.in` accordingly.
 
 ### HCP HfTiZr
+
+All data files will be newly generated below.
 
 #### Random HfTiZr
 
@@ -166,21 +164,21 @@ Use files `lmp_mp.in`, `data.HfTiZr_CSRO`, and `HfNbTaTiZr_Xu2022.eam.alloy` to 
 
 Remember to modify the first file `lmp_mp.in` accordingly.
 
-The second file can be generated after running a hybrid MD/MC simulation using `lmp_vcsgc.in`, `data.Hf`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file is in `HfTiZr/csro/` in this GitHub repository while the second one can be obtained by running `sh atomsk_Hf.sh`, see below. Following the procedures mentioned in the [previous project](https://github.com/shuozhixu/Modelling_2024) for MoNbTa with CSRO. Remember to modify the files used there wherever necessary.
+The second file can be generated after running a hybrid MD/MC simulation using `lmp_vcsgc.in`, `data.Hf`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file is in `HfTiZr/csro/` in this GitHub repository while the second one can be obtained by running `sh atomsk_Hf.sh`, see below. Following the procedures mentioned in the [previous project](https://github.com/shuozhixu/Modelling_2024) for MoNbTa with CSRO.
 
 Note: the CSRO structure was annealed at 300 K.
 
 #### Pure metals
 
-Run the atomsk script, `atomsk_Hf.sh`, which can be found in `HfTiZr/pure_metals/` in this GitHub repository, to build a Mo structure named `data.Hf`, by
+Run the atomsk script, `atomsk_Hf.sh`, which can be found in `HfTiZr/pure_metals/` in this GitHub repository, to build a structure named `data.Hf`, by
 
 	sh atomsk_Hf.sh
 
 Then use the data file and the same potential file to calculate its melting point.
 
-Then follow the same procedure to calculate the melting points of Ti and Zr. Use `atomsk_Ti.sh` and `atomsk_Zr.sh`.
+Follow the same procedure to calculate the melting points of Ti and Zr. Use `atomsk_Ti.sh` and `atomsk_Zr.sh`.
 
-In each case, remember to modify `lmp_mp.in` accordingly.
+In each case, modify `lmp_mp.in` accordingly.
 
 ## References
 
