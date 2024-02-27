@@ -59,11 +59,11 @@ Then determine the two chemical energy differences you provide in lines 10 and 1
 
 Follow the procedures above to assess the temperature and cell size effects.
 
-### HCP HfTiZr
+### HCP MgTiZr
 
-Run MC simulations in SGC ensemble using `lmp_sgc.in` and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in `HfTiZr/csro/` in this GitHub repository while the second file can be found in [another GitHub repository](https://github.com/shuozhixu/APLmater_2022).
+Run MC simulations in SGC ensemble using `lmp_sgc.in` and `MgTiZr_Zhou04.eam.alloy`. The first file can be found in the directory `MgTiZr/csro/` while the second in the directory `MgTiZr/`, both in this GitHub repository.
 
-Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar HfTiZr.
+Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MgTiZr.
 
 Follow the procedures above to assess the temperature and cell size effects.
 
@@ -149,33 +149,33 @@ Follow the same procedure to calculate the melting points of Nb and Ta. Use `ato
 
 In each case, modify `lmp_mp.in` accordingly.
 
-### HCP HfTiZr
+### HCP MgTiZr
 
 All data files will be newly generated below.
 
-#### Random HfTiZr
+#### Random MgTiZr
 
-Run the atomsk script, `atomsk_HfTiZr.sh`, which can be found in `HfTiZr/random/` in this GitHub repository, to build a random HfTiZr structure named `data.HfTiZr_random`.
+Run the atomsk script, `atomsk_MgTiZr.sh`, which can be found in `MgTiZr/random/` in this GitHub repository, to build a random MgTiZr structure named `data.MgTiZr_random`.
 
-Then use files `lmp_mp.in`, `data.HfTiZr_random`, and `HfNbTaTiZr_Xu2022.eam.alloy` to calculate its melting point.
+Then use files `lmp_mp.in`, `data.MgTiZr_random`, and `MgTiZr_Zhou04.eam.alloy` to calculate its melting point.
 
 Remember to modify `lmp_mp.in` accordingly.
 
-#### HfTiZr with CSRO
+#### MgTiZr with CSRO
 
-Use files `lmp_mp.in`, `data.HfTiZr_CSRO`, and `HfNbTaTiZr_Xu2022.eam.alloy` to calculate its melting point.
+Use files `lmp_mp.in`, `data.MgTiZr_CSRO`, and `MgTiZr_Zhou04.eam.alloy` to calculate its melting point.
 
 Remember to modify the first file `lmp_mp.in` accordingly.
 
-The second file can be generated after running a hybrid MD/MC simulation using `lmp_vcsgc.in`, `data.Hf`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file is in `HfTiZr/csro/` in this GitHub repository while the second one can be obtained by running `sh atomsk_Hf.sh`, see below. Following the procedures mentioned in the [previous project](https://github.com/shuozhixu/Modelling_2024) for MoNbTa with CSRO.
+The second file can be generated after running a hybrid MD/MC simulation using `lmp_vcsgc.in`, `data.Mg`, and `MgTiZr_Zhou04.eam.alloy`. The first file is in `MgTiZr/csro/` in this GitHub repository while the second one can be obtained by running `sh atomsk_Mg.sh`, see below. Following the procedures mentioned in the [previous project](https://github.com/shuozhixu/Modelling_2024) for MoNbTa with CSRO.
 
 Note: the CSRO structure was annealed at 300 K.
 
 #### Pure metals
 
-Run the atomsk script, `atomsk_Hf.sh`, which can be found in `HfTiZr/pure_metals/` in this GitHub repository, to build a structure named `data.Hf`, by
+Run the atomsk script, `atomsk_Mg.sh`, which can be found in `MgTiZr/pure_metals/` in this GitHub repository, to build a structure named `data.Mg`, by
 
-	sh atomsk_Hf.sh
+	sh atomsk_Mg.sh
 
 Then use the data file and the same potential file to calculate its melting point.
 
