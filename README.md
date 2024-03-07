@@ -14,6 +14,7 @@ The first question was also asked by [Brink et al.](https://doi.org/10.1103/Phys
 
 Please read the following journal articles to understand the melting point calculation and the MC simulations.
 
+- Subah Mubassira, Wu-Rong Jian, Shuozhi Xu, [Effects of chemical short‑range order and temperature on basic structure parameters and stacking fault energies in multi‑principal element alloys](https://doi.org/10.3390/modelling5010019), Modelling 5 (2024) 352--366
 - Shuozhi Xu, Wu-Rong Jian, Irene J. Beyerlein, [Ideal simple shear strengths of two HfNbTaTi-based quinary refractory multi-principal element alloys](http://dx.doi.org/10.1063/5.0116898), APL Mater. 10 (2022) 111107
 - Wu-Rong Jian, Zhuocheng Xie, Shuozhi Xu, Yanqing Su, Xiaohu Yao, Irene J. Beyerlein, [Effects of lattice distortion and chemical short-range order on the mechanisms of deformation in medium entropy alloy CoCrNi](http://dx.doi.org/10.1016/j.actamat.2020.08.044), Acta Mater. 199 (2020) 352--369
 - Daniel Utt, Alexander Stukowski, Karsten Albe, [Grain boundary structure and mobility in high-entropy alloys: A comparative molecular dynamics study on a Σ11 symmetrical tilt grain boundary in face-centered cubic CuNiCoFe](https://doi.org/10.1016/j.actamat.2019.12.031), Acta Mater. 186 (2020) 11--19
@@ -118,7 +119,7 @@ Note: In pure metals, Co has an HCP lattice while Cr has a BCC lattice, and so t
 
 ### BCC MoNbTa
 
-Data files for the two alloys are from [a previous project](https://github.com/shuozhixu/Modelling_2024).
+Data files for the two alloys are from [this paper](https://doi.org/10.3390/modelling5010019).
 
 #### Random MoNbTa
 
