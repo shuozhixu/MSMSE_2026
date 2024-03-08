@@ -25,10 +25,10 @@ timestep	0.0025
 
 # set up interaction
 pair_style eam/alloy
-pair_coeff * * MgTiZr_Zhou04.eam.alloy Mg Ti Zr #change to proper elements
+pair_coeff * * HfNbTaTiZr_Xu2022.eam.alloy Hf Ti Zr #change to proper elements
 
 # change these masses accordingly
-mass 1  24.305
+mass 1  178.49
 mass 2  47.867
 mass 3  91.224 
 
@@ -48,16 +48,16 @@ dump 		1 all custom 1000 sgc.*.dump id type x y z
 
 run             ${nMDMC}
 
-group Mg type 1
+group Hf type 1
 group Ti type 2
 group Zr type 3
 #group Fe type 3
 #group Cu type 4
 
-variable fMg equal count(Mg)/atoms
+variable fHf equal count(Hf)/atoms
 variable fTi equal count(Ti)/atoms
 variable fZr equal count(Zr)/atoms
 #variable fFe equal count(Fe)/atoms
 #variable fCu equal count(Cu)/atoms
 
-print "${MUTi} ${MUZr} ${fMg} ${fTi} ${fZr}" append statistics.dat
+print "${MUTi} ${MUZr} ${fHf} ${fTi} ${fZr}" append statistics.dat
