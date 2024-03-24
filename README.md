@@ -9,7 +9,7 @@ In the literature, there are mainly two ways to build the chemical short-range o
 
 [Please read dozens of papers and answer this: are these the only two ways?]
 
-According to [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385), the two methods yield similar Warren-Cowley (WC) parameters.
+According to [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385), the two methods yield similar Warren-Cowley (WC) parameters. The first method is faster, but identifying the chemical potential differences is tricky. The second method is much slower, but no need to identify the chemical potential differences.
 
 The purpose of this project is to answer three questions:
 
