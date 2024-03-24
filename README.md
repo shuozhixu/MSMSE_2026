@@ -2,10 +2,10 @@
 
 ## Foreword
 
-In the literature, there are mainly two ways to build the CSRO structures:
+In the literature, there are mainly two ways to build the chemical short-range order (CSRO) structures:
 
-- In the first method, a hybrid Monte Carlo (MC) / molecular dynamics (MD) simulation in semi-grand canonical ensemble is first conducted to calculate the chemical potential differences among elements; then a hydrid MC/MD simulation in variance constrained semi-grand canonical ensemble is conducted to yield the CSRO MEA. This method was used by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044) and [Xu et al.](http://dx.doi.org/10.1063/5.0116898), among others.
-- In the second method, an equilibrium MC simulation is conducted until the system energy converges. This method was used by [Li et al.](https://doi.org/10.1038/s41524-020-0339-0) and [Zheng et al.](https://doi.org/10.1038/s41524-023-01046-z), among others. [Antillon et al.](https://doi.org/10.1016/j.actamat.2020.02.041) used a slightly different method in which a hybrid MC/MD simulation was conducted in NPT ensemble.
+- In the first method, a hybrid Monte Carlo (MC) / molecular dynamics (MD) simulation in semi-grand canonical (SGC) ensemble is first conducted to calculate the chemical potential differences among elements; then a hydrid MC/MD simulation in variance constrained semi-grand canonical ensemble (VC-SGC) is conducted to yield the CSRO structure. This method was used by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044) and [Xu et al.](http://dx.doi.org/10.1063/5.0116898), among others.
+- In the second method, an equilibrium MC simulation in NPT ensemble is conducted until the system energy converges. This method was used by [Li et al.](https://doi.org/10.1038/s41524-020-0339-0) and [Zheng et al.](https://doi.org/10.1038/s41524-023-01046-z), among others. [Antillon et al.](https://doi.org/10.1016/j.actamat.2020.02.041) used a slightly modified method in which a hybrid MC/MD simulation was conducted in NPT ensemble.
 
 [Please read dozens of papers and answer this: are these the only two ways?]
 
@@ -13,8 +13,8 @@ According to [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385), the tw
 
 The purpose of this project is to answer three questions:
 
-- How does the selected temperature and/or the cell size in semi-grand canonical (SGC) ensemble affect the chemical potential differences among elements?
-- If we were to generate the CSRO structure at 300 K in variance constrained semi-grand canonical (VC-SGC) ensemble, which chemical potential differences should we use? For example, should we use the chemical potential differences obtained at 300 K or 1500 K in SGC ensemble?
+- How does the selected temperature and/or the cell size in SGC ensemble affect the chemical potential differences?
+- If we were to generate the CSRO structure at 300 K in VC-SGC ensemble, which chemical potential differences should we use? For example, should we use the chemical potential differences obtained at 300 K or 1500 K in SGC ensemble?
 - What is the relation between the melting point of the medium entropy alloy and those of individual elements?
 
 The first question, regarding the temperature, was also asked by [Brink et al.](https://doi.org/10.1103/PhysRevB.94.224203) who wrote, for a CoCuFeNi system,
@@ -23,12 +23,12 @@ The first question, regarding the temperature, was also asked by [Brink et al.](
 
 For the second question, we can compare the WC parameters obtained through each set of chemical potential differences (which are used in the first method) with those obtained through the second method.
 
-Please read the following journal articles to understand the melting point calculation and the MC simulations.
+Please read the following journal articles to understand the melting point calculation and the CSRO generation methods.
 
 - Subah Mubassira, Wu-Rong Jian, Shuozhi Xu, [Effects of chemical short‑range order and temperature on basic structure parameters and stacking fault energies in multi‑principal element alloys](https://doi.org/10.3390/modelling5010019), Modelling 5 (2024) 352--366
 - Shuozhi Xu, Wu-Rong Jian, Irene J. Beyerlein, [Ideal simple shear strengths of two HfNbTaTi-based quinary refractory multi-principal element alloys](http://dx.doi.org/10.1063/5.0116898), APL Mater. 10 (2022) 111107
+- Kevin Chu, Edwin Antillon, Colin Stewart, Keith Knipling, Patrick Callahan, Sanne Wu, David Rowenhorst, David L. McDowell, [Investigation of chemical short range order strengthening in a model Fe–12Ni–18Cr (at.%) stainless steel alloy: A modeling and experimental study](https://doi.org/10.1016/j.actamat.2023.119385), Acta Mater. 261 (2023) 119385
 - Wu-Rong Jian, Zhuocheng Xie, Shuozhi Xu, Yanqing Su, Xiaohu Yao, Irene J. Beyerlein, [Effects of lattice distortion and chemical short-range order on the mechanisms of deformation in medium entropy alloy CoCrNi](http://dx.doi.org/10.1016/j.actamat.2020.08.044), Acta Mater. 199 (2020) 352--369
-- Daniel Utt, Alexander Stukowski, Karsten Albe, [Grain boundary structure and mobility in high-entropy alloys: A comparative molecular dynamics study on a Σ11 symmetrical tilt grain boundary in face-centered cubic CuNiCoFe](https://doi.org/10.1016/j.actamat.2019.12.031), Acta Mater. 186 (2020) 11--19
 - Saeed Zare Chavoshi, Shuozhi Xu, Saurav Goel, [Addressing the discrepancy of finding equilibrium melting point of silicon using MD simulations](http://dx.doi.org/10.1098/rspa.2017.0084), Proc. R. Soc. A 473 (2017) 20170084
 
 ## LAMMPS
