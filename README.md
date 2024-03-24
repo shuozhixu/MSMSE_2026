@@ -5,7 +5,7 @@
 In the literature, there are mainly two ways to build the chemical short-range order (CSRO) structures:
 
 - In the first method, a hybrid Monte Carlo (MC) / molecular dynamics (MD) simulation in semi-grand canonical (SGC) ensemble is first conducted to calculate the chemical potential differences among elements; then a hydrid MC/MD simulation in variance constrained semi-grand canonical ensemble (VC-SGC) is conducted to yield the CSRO structure. This method was used by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044) and [Xu et al.](http://dx.doi.org/10.1063/5.0116898), among others.
-- In the second method, an equilibrium MC simulation in NPT ensemble is conducted until the system energy converges. This method was used by [Li et al.](https://doi.org/10.1038/s41524-020-0339-0) and [Zheng et al.](https://doi.org/10.1038/s41524-023-01046-z), among others. [Antillon et al.](https://doi.org/10.1016/j.actamat.2020.02.041) used a slightly modified method in which a hybrid MC/MD simulation was conducted in NPT ensemble.
+- In the second method, an equilibrium MC simulation in NPT ensemble is conducted until the system energy converges. This method was used by [Li et al.](https://doi.org/10.1038/s41524-020-0339-0) and [Zheng et al.](https://doi.org/10.1038/s41524-023-01046-z), among others. [Antillon et al.](https://doi.org/10.1016/j.actamat.2020.02.041) used a slightly modified version in which a hybrid MC/MD simulation was conducted in NPT ensemble.
 
 [Please read dozens of papers and answer this: are these the only two ways?]
 
@@ -40,7 +40,7 @@ LAMMPS on [OSCER](http://www.ou.edu/oscer.html) likely does not come with many p
 
 To build LAMMPS with these two packages, please refer to [another project](https://github.com/shuozhixu/Modelling_2024).
 
-Note: if you use sbatch files from [LAMMPSatOU](https://github.com/ANSHURAJ11/LAMMPSatOU), you may need to change the walltime (default: 12 hours) and/or number of cores (default: 16). For this project, I recommend
+Note: if we use sbatch files from [LAMMPSatOU](https://github.com/ANSHURAJ11/LAMMPSatOU), we may need to change the walltime (default: 12 hours) and/or number of cores (default: 16). For this project, I recommend
 
 	#SBATCH --time=200:00:00
 	#SBATCH --ntasks=64
@@ -51,9 +51,9 @@ Three MEAs, in face-centered cubic (FCC), body-centered cubic (BCC), and hexagon
 
 ### FCC CoCrNi
 
-Run hybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `CoCrNi.lammps.eam`. The first file can be found in `CoCrNi/csro/` in this GitHub repository while the second file can be found in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
+Run hybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory in this GitHub repository while the second file can be found in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
 
-Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar CoCrNi.
+Then determine the two chemical energy differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar CoCrNi.
 
 #### Effect of temperature on chemical potential differences in SGC ensemble
 
@@ -65,7 +65,7 @@ The default cell size is 10, set in line 3 of `lmp_sgc.in`. Change it to another
 
 #### Effect of chemical potential differences on WC parameters in VC-SGC ensemble
 
-Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`, and `CoCrNi.lammps.eam`. The first file can be found in `CoCrNi/csro/` in this GitHub repository. To generate the second file, we first run `atomsk_Co.sh` in `CoCrNi/pure_metals` in this GitHub repository to generate a new file `data.Co`. Then we modify the file `data.Co`:
+Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`, and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory in this GitHub repository. For the second file, we first run `atomsk_Co.sh` in the `CoCrNi/pure_metals/` directory in this GitHub repository to generate a new file `data.Co`. Then we modify the file `data.Co`:
 
 - Line 4. Change the first number `1` to `3`
 - Line 12 contains the atomic atomic mass (also known as atomic weight) of Co. Add two lines after it, i.e.,
@@ -78,9 +78,7 @@ Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`,
 		
 		Atoms # atomic
 
-Use [this page](https://en.wikipedia.org/wiki/List_of_chemical_elements) to find out the atomic mass of an element.
-
-It follows that we provide different sets of chemical energy differences calculated in the "Temperature effect" section to the `lmp_vcsgc.in` file to generate different CSRO structrues and `cn.out` files.
+It follows that we provide different sets of chemical energy differences calculated in the "Temperature effect" section to the `lmp_vcsgc.in` file to generate different CSRO structures and `cn.out` files.
 
 To calculate their WC parameters, build a new directory named `WCP` and move three files there: `cn.out`, `cn.sh`, and `csro.sh`. The last two files can be found in the `wc/` directory in this GitHub repository.
 
@@ -94,45 +92,56 @@ Then we will find a new directory `cn` and one or more `rdf.*.dat` files in it. 
 	cd cn/
 	sh csro.sh
 	
-Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 7th numbers in that file are &alpha;\_AA, &alpha;\_AB, &alpha;\_AC, &alpha;\_BB, &alpha;\_BC, and &alpha;\_CC, respectively. These are WC parameters. Since the MEA is CoCrNi, A, B, and C are Co, Cr, and Ni, respectively.
+Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 7th numbers in that file are &alpha;\_AA, &alpha;\_AB, &alpha;\_AC, &alpha;\_BB, &alpha;\_BC, and &alpha;\_CC, respectively. These are WC parameters. Since the MEA is CoCrNi, A, B, and C are Ni, Co, and Cr, respectively.
 
 ### BCC MoNbTa
 
 First, run hybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory in this GitHub repository. The second file can be found in [another GitHub repository](https://github.com/shuozhixu/CMS_2022).
 
-Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MoNbTa, as a function of temperature and cell size.
+Then determine the two chemical energy differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MoNbTa, as a function of temperature and cell size.
 
-Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory, the second in the `MoNbTa/random/` directory, both in this GitHub repository.
+Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Mo`, and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in the `MoNbTa/csro/` in this GitHub repository. For the second file, we first run `atomsk_Mo.sh` in the `MoNbTa/pure_metals/` directory in this GitHub repository to generate a new file `data.Mo`. Then we modify the file `data.Mo` following [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
 
-Then determine the effect of chemical potential differences on WC parameters.
+Then we determine the effect of chemical potential differences on WC parameters.
 
 ### HCP HfTiZr
 
 First, run MC simulations in SGC ensemble using `lmp_sgc.in` and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the directory `HfTiZr/csro/` in this GitHub repository, while the second in [another GitHub repository](https://github.com/shuozhixu/APLmater_2022).
 
-Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar HfTiZr, as a function of temperature and cell size.
+Then determine the two chemical energy differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar HfTiZr, as a function of temperature and cell size.
 
-Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.HfTiZr_random`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the `HfTiZr/csro/` directory, while the second can be generated by `atomsk_HfTiZr.sh` in the `HfTiZr/random/` directory, both in this GitHub repository.
+Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Hf`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the `HfTiZr/csro/` directory in this GitHub repository. For the second file, we first run `atomsk_Hf.sh` in the `HfTiZr/pure_metals/` directory in this GitHub repository to generate a new file `data.Hf`. Then we modify the file `data.Hf`:
 
-Then determine the effect of chemical potential differences on WC parameters.
+- Line 4. Change the first number `1` to `3`
+- Line 12 contains the atomic atomic mass (also known as atomic weight) of Hf. Add two lines after it, i.e.,
+
+		Masses
+		
+		1   178.49    # Hf
+		2   47.867    # Ti
+		3   91.224    # Zr
+		
+		Atoms # atomic
+
+Then we determine the effect of chemical potential differences on WC parameters.
 
 ## The second method
 
 ### CoCrNi
 
-Run a MC simulation using `lmp_mc.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory, while the second in the `CoCrNi/random/` directory, both in this GitHub repository.
+Run a MC simulation in NPT ensemble using `lmp_mc.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory, while the second in the `CoCrNi/random/` directory, both in this GitHub repository.
 
 The simulation will generate a new data file `data.CoCrNi_CSRO` and a file `cn.out`. Use the latter file to calculate the WC parameters.
 
 ### MoNbTa
 
-Run a MC simulation using `lmp_mc.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory, while the second in the `MoNbTa/random/`, both in this GitHub repository.
+Run a MC simulation in NPT ensemble using `lmp_mc.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory, while the second in the `MoNbTa/random/`, both in this GitHub repository.
 
 The simulation will generate a new data file `data.MoNbTa_CSRO` and a file `cn.out`. Use the latter file to calculate the WC parameters.
 
 ### HfTiZr
 
-Run a MC simulation using `lmp_mc.in`, `data.HfTiZr_random`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the `HfTiZr/csro/` directory, while the second can be generated by `atomsk_HfTiZr.sh` in the `HfTiZr/random/` directory, both in this GitHub repository.
+Run a MC simulation in NPT ensemble using `lmp_mc.in`, `data.HfTiZr_random`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the `HfTiZr/csro/` directory, while the second can be generated by `atomsk_HfTiZr.sh` in the `HfTiZr/random/` directory, both in this GitHub repository.
 
 The simulation will generate a new data file `data.HfTiZr_CSRO` and a file `cn.out`. Use the latter file to calculate the WC parameters.
 
@@ -142,25 +151,25 @@ Here, the melting point of a material is calculated using the [liquid-solid coex
 
 ### FCC CoCrNi
 
-Data files for the two alloys are from [this paper](http://dx.doi.org/10.1016/j.actamat.2020.08.044).
+Data files for random CoCrNi and CSRO CoCrNi built by the first method are from [this paper](http://dx.doi.org/10.1016/j.actamat.2020.08.044).
 
 #### Random CoCrNi
 
 Run the simulation with files `lmp_mp.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The  first two files can be in the directory `CoCrNi/` in this GitHub repository.
 
-Once it is finished, you will find a file `avePE.out`. Plot its 2nd and 4th column as the _x_ and _y_ axes, respectively. It should look like one of the curves in Figure 2(b) of [this paper](http://dx.doi.org/10.1098/rspa.2017.0084).
+Once it is finished, we will find a file `avePE.out`. Plot its 2nd and 4th column as the _x_ and _y_ axes, respectively. It should look like one of the curves in Figure 2(b) of [this paper](http://dx.doi.org/10.1098/rspa.2017.0084).
 
 In line 7 of `lmp_mp.in`, the trial melting point is set as 1200 K.
 
-- If 1200 K is lower than the actual melting point, the curve you plot will decrease. Then increase the last number in line 7 and rerun the simulation.
-- If 1200 K is higher than the actual melting point, the curve you plot will increase. Then decrease the last number in line 7 and rerun the simulation.
+- If 1200 K is lower than the actual melting point, the curve we plot will decrease. Then increase the last number in line 7 and rerun the simulation.
+- If 1200 K is higher than the actual melting point, the curve we plot will increase. Then decrease the last number in line 7 and rerun the simulation.
 
-Repeat the steps above until you find the actual melting point, which should lead to a curve that neither increases nor decreases.
+Repeat the steps above until we find the actual melting point, which should lead to a curve that neither increases nor decreases.
 
 Note:
 
 - The trial melting point cannot be equal to or higher than `liquidt`.
-- Save the data for each curve because eventually you will need to plot multiple curves like those in Figure 2(b) of [this paper](http://dx.doi.org/10.1098/rspa.2017.0084).
+- Save the data for each curve because eventually we will need to plot multiple curves like those in Figure 2(b) of [this paper](http://dx.doi.org/10.1098/rspa.2017.0084).
 
 #### CoCrNi with CSRO
 
@@ -193,8 +202,6 @@ Note: In pure metals, Co has an HCP lattice while Cr has a BCC lattice, and so t
 
 ### BCC MoNbTa
 
-Note: the CSRO structure was annealed at 300 K.
-
 Data files for random MoNbTa and CSRO MoNbTa built by the first method are from [this paper](https://doi.org/10.3390/modelling5010019).
 
 #### Random MoNbTa
@@ -207,6 +214,8 @@ Make the following two changes in the file `lmp_mp.in`:
 - line 24. Change it to `pair_coeff * * CrMoNbTaVW_Xu2022.eam.alloy Mo Nb Ta`
 
 #### MoNbTa with CSRO
+
+Note: the CSRO structure was annealed at 300 K.
 
 Use files `lmp_mp.in`, `data.MoNbTa_CSRO`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point.
 
@@ -226,8 +235,6 @@ In each case, modify `lmp_mp.in` accordingly.
 
 ### HCP HfTiZr
 
-Note: the CSRO structure was annealed at 300 K.
-
 All data files will be newly generated below.
 
 #### Random HfTiZr
@@ -239,6 +246,8 @@ Then use files `lmp_mp.in`, `data.HfTiZr_random`, and `HfNbTaTiZr_Xu2022.eam.all
 Remember to modify `lmp_mp.in` accordingly.
 
 #### HfTiZr with CSRO
+
+Note: the CSRO structure was annealed at 300 K.
 
 Use files `lmp_mp.in`, `data.HfTiZr_CSRO`, and `HfNbTaTiZr_Xu2022.eam.alloy` to calculate its melting point.
 
