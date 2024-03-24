@@ -1,16 +1,27 @@
-# Multi-principal element alloys
+# Medium entropy alloys
 
 ## Foreword
 
+In the literature, there are mainly two ways to build the CSRO structures:
+
+- In the first method, a hybrid Monte Carlo (MC) / molecular dynamics (MD) simulation in semi-grand canonical ensemble is first conducted to calculate the chemical potential differences among elements; then a hydrid MC/MD simulation in variance constrained semi-grand canonical ensemble is conducted to yield the CSRO MEA. This method was used by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044) and [Xu et al.](http://dx.doi.org/10.1063/5.0116898), among others.
+- In the second method, an equilibrium MC simulation is conducted until the system energy converges. This method was used by [Li et al.](https://doi.org/10.1038/s41524-020-0339-0) and [Zheng et al.](https://doi.org/10.1038/s41524-023-01046-z), among others. [Antillon et al.](https://doi.org/10.1016/j.actamat.2020.02.041) used a slightly different method in which a hybrid MC/MD simulation was conducted in NPT ensemble.
+
+[Please read dozens of papers and answer this: are these the only two ways?]
+
+According to [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385), the two methods yield similar Warren-Cowley (WC) parameters.
+
 The purpose of this project is to answer three questions:
 
-- What temperature should we use in Monte Carlo (MC) simulations in semi-grand canonical (SGC) ensemble? In other words, how does the selected temperature affect the chemical potential differences among elements?
-- What simulation cell size should we use in MC simulations in SGC ensemble? In other words, how does the cell size affect the chemical potential differences among elements?
+- How does the selected temperature and/or the cell size in semi-grand canonical (SGC) ensemble affect the chemical potential differences among elements?
+- If we were to generate the CSRO structure at 300 K in variance constrained semi-grand canonical (VC-SGC) ensemble, which chemical potential differences should we use? For example, should we use the chemical potential differences obtained at 300 K or 1500 K in SGC ensemble?
 - What is the relation between the melting point of the medium entropy alloy and those of individual elements?
 
-The first question was also asked by [Brink et al.](https://doi.org/10.1103/PhysRevB.94.224203) who wrote, for a CoCuFeNi system,
+The first question, regarding the temperature, was also asked by [Brink et al.](https://doi.org/10.1103/PhysRevB.94.224203) who wrote, for a CoCuFeNi system,
 
 "We performed this investigation at 800 K because this makes it easier to find a miscible alloy: The _TS_ term due to chemical disorder dominates the thermodynamics of the system. This is a reasonable facsimile of the experimental synthesis, which often starts from the melt. If this alloy, and HEAs in general, are still miscible at lower temperatures –– or if they are simply kinetically trapped during quenching –– is an important unsolved question which lies beyond the scope of this work."
+
+For the second question, we can compare the WC parameters obtained through each set of chemical potential differences (which are used in the first method) with those obtained through the second method.
 
 Please read the following journal articles to understand the melting point calculation and the MC simulations.
 
@@ -36,21 +47,54 @@ Note: if you use sbatch files from [LAMMPSatOU](https://github.com/ANSHURAJ11/LA
 
 Three MPEAs, in face-centered cubic (FCC), body-centered cubic (BCC), and hexagonal close-packed (HCP) lattices, respectively, will be considered.
 
-## MC simulation
+## The first method
 
 ### FCC CoCrNi
 
-Run MC simulations in SGC ensemble using `lmp_sgc.in` and `CoCrNi.lammps.eam`. The first file can be found in `CoCrNi/csro` in this GitHub repository while the second file can be found in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
+Run hybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `CoCrNi.lammps.eam`. The first file can be found in `CoCrNi/csro/` in this GitHub repository while the second file can be found in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
 
 Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar CoCrNi.
 
-#### Temperature effect
+#### Effect of temperature on chemical potential differences in SGC ensemble
 
 The default temperature is 1500 K, set in line 2 of `lmp_sgc.in`. Change it to another temperature and recalibrate the two chemical energy differences. How do they change with the temperature? Should the temperature be sufficiently high for the two chemical energy differences to converge? If yes, how high should the temperature be? For example, half the melting point?
 
-#### Cell size effect
+#### Effect of cell size on chemical potential differences in SGC ensemble
 
 The default cell size is 20, set in line 3 of `lmp_sgc.in`. Change it to another size and recalibrate the two chemical energy differences. How do they change with the size?
+
+#### Effect of chemical potential differences on WC parameters in VC-SGC ensemble
+
+Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`, and `CoCrNi.lammps.eam`. The first file can be found in `CoCrNi/csro/` in this GitHub repository. To generate the second file, we first run `atomsk_Co.sh` in `CoCrNi/pure_metals` in this GitHub repository, then modify the file `data.Co`:
+
+- Line 4. Change the first number `1` to `3`
+- Line 12 contains the atomic atomic mass (also known as atomic weight) of Co. Add two lines after it, i.e.,
+
+		Masses
+		
+		1   58.933    # Co
+		2   51.996    # Cr
+		3   58.693    # Ni
+		
+		Atoms # atomic
+
+Use [this page](https://en.wikipedia.org/wiki/List_of_chemical_elements) to find out the atomic mass of an element.
+
+It follows that we provide different sets of chemical energy differences calculated in the "Temperature effect" section to the `lmp_vcsgc.in` file, generate the CSRO structrue, and calculate the WC parameters.
+
+To calculate the WC parameters, build a new directory named `WCP` and move three files there: `cn.out`, `cn.sh`, and `csro.sh`. The last two files can be found in the `wc/` directory in this GitHub repository.
+
+Run
+
+	sh cn.sh
+	
+Then we will find a new directory `cn` and one or more `rdf.*.dat` files in it. Then move `csro.sh` into the `cn` directory and execute it, i.e.,
+
+	mv csro.sh cn/
+	cd cn/
+	sh csro.sh
+	
+Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 7th numbers in that file are &alpha;\_AA, &alpha;\_AB, &alpha;\_AC, &alpha;\_BB, &alpha;\_BC, and &alpha;\_CC, respectively. These are WC parameters. Since the MEA is MoNbTa, A, B, and C are Co, Cr, and Ni, respectively.
 
 ### BCC MoNbTa
 
@@ -58,7 +102,7 @@ Run MC simulations in SGC ensemble using `lmp_sgc.in` and `CrMoNbTaVW_Xu2022.eam
 
 Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MoNbTa.
 
-Follow the procedures above to assess the temperature and cell size effects.
+Follow the procedures above to assess the effects of temperature and cell size on chemical potential differences, as well as the effect of chemical potential differences on WC parameters.
 
 ### HCP HfTiZr
 
@@ -66,7 +110,27 @@ Run MC simulations in SGC ensemble using `lmp_sgc.in` and `HfNbTaTiZr_Xu2022.eam
 
 Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar HfTiZr.
 
-Follow the procedures above to assess the temperature and cell size effects.
+Follow the procedures above to assess the effects of temperature and cell size on chemical potential differences, as well as the effect of chemical potential differences on WC parameters.
+
+## The second method
+
+### CoCrNi
+
+Run a MC simulation using `lmp_mc.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory, while the second in the `CoCrNi/random/` directory, both in this GitHub repository.
+
+The simulation will generate a new data file `data.CoCrNi_CSRO` and a file `cn.out`. Use the latter file to calculate the WC parameters.
+
+### MoNbTa
+
+Run a MC simulation using `lmp_mc.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory, while the second in the `MoNbTa/random/`, both in this GitHub repository.
+
+The simulation will generate a new data file `data.MoNbTa_CSRO` and a file `cn.out`. Use the latter file to calculate the WC parameters.
+
+### HfTiZr
+
+Run a MC simulation using `lmp_mc.in`, `data.HfTiZr_random`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the `HfTiZr/csro/` directory, while the second can be generated by `atomsk_HfTiZr.sh` in the `HfTiZr/random/` directory, both in this GitHub repository.
+
+The simulation will generate a new data file `data.HfTiZr_CSRO` and a file `cn.out`. Use the latter file to calculate the WC parameters.
 
 ## Melting point
 
@@ -96,12 +160,18 @@ Note:
 
 #### CoCrNi with CSRO
 
+Note: the CSRO structure was annealed at 350 K.
+
+##### The first method
+
 Follow the procedures above, except that
 
 - Use the data file `data.CoCrNi_gsfe_350K` instead
 - Change the word `random` to `350K` in line 18 of the file `lmp_mp.in`
 
-Note: the CSRO structure was annealed at 350 K.
+##### The second method
+
+Follow the procedures above, except to use the data file `data.CoCrNi_CSRO` generated by the second method.
 
 #### Pure metals
 
@@ -119,7 +189,9 @@ Note: In pure metals, Co has an HCP lattice while Cr has a BCC lattice, and so t
 
 ### BCC MoNbTa
 
-Data files for the two alloys are from [this paper](https://doi.org/10.3390/modelling5010019).
+Note: the CSRO structure was annealed at 300 K.
+
+Data files for random MoNbTa and CSRO MoNbTa built by the first method are from [this paper](https://doi.org/10.3390/modelling5010019).
 
 #### Random MoNbTa
 
@@ -134,9 +206,7 @@ Make the following two changes in the file `lmp_mp.in`:
 
 Use files `lmp_mp.in`, `data.MoNbTa_CSRO`, and `CrMoNbTaVW_Xu2022.eam.alloy` to calculate its melting point.
 
-Remember to modify `lmp_mp.in` accordingly.
-
-Note: the CSRO structure was annealed at 300 K.
+Remember to modify `lmp_mp.in` accordingly. Also, try both CSRO data files built by two different methods.
 
 #### Pure metals
 
@@ -152,6 +222,8 @@ In each case, modify `lmp_mp.in` accordingly.
 
 ### HCP HfTiZr
 
+Note: the CSRO structure was annealed at 300 K.
+
 All data files will be newly generated below.
 
 #### Random HfTiZr
@@ -166,11 +238,7 @@ Remember to modify `lmp_mp.in` accordingly.
 
 Use files `lmp_mp.in`, `data.HfTiZr_CSRO`, and `HfNbTaTiZr_Xu2022.eam.alloy` to calculate its melting point.
 
-Remember to modify the first file `lmp_mp.in` accordingly.
-
-The second file can be generated after running a hybrid MD/MC simulation using `lmp_vcsgc.in`, `data.Hf`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file is in `HfTiZr/csro/` in this GitHub repository while the second one can be obtained by running `sh atomsk_Hf.sh`, see below. Following the procedures mentioned in the [previous project](https://github.com/shuozhixu/Modelling_2024) for MoNbTa with CSRO.
-
-Note: the CSRO structure was annealed at 300 K.
+Remember to modify `lmp_mp.in` accordingly. Also, try both CSRO data files built by two different methods.
 
 #### Pure metals
 
