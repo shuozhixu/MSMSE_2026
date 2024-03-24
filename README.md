@@ -15,7 +15,7 @@ The purpose of this project is to answer three questions:
 
 - How does the selected temperature and/or the cell size in SGC ensemble affect the chemical potential differences?
 - If we were to generate the CSRO structure at 300 K in VC-SGC ensemble, which chemical potential differences should we use? For example, should we use the chemical potential differences obtained at 300 K or 1500 K in SGC ensemble?
-- What is the relation between the melting point of the medium entropy alloy and those of individual elements?
+- What is the relation between the melting point of the medium entropy alloy (MEA) and those of individual elements?
 
 The first question, regarding the temperature, was also asked by [Brink et al.](https://doi.org/10.1103/PhysRevB.94.224203) who wrote, for a CoCuFeNi system,
 
@@ -45,7 +45,7 @@ Note: if you use sbatch files from [LAMMPSatOU](https://github.com/ANSHURAJ11/LA
 	#SBATCH --time=200:00:00
 	#SBATCH --ntasks=64
 
-Three MPEAs, in face-centered cubic (FCC), body-centered cubic (BCC), and hexagonal close-packed (HCP) lattices, respectively, will be considered.
+Three MEAs, in face-centered cubic (FCC), body-centered cubic (BCC), and hexagonal close-packed (HCP) lattices, respectively, will be considered.
 
 ## The first method
 
@@ -61,11 +61,11 @@ The default temperature is 1500 K, set in line 2 of `lmp_sgc.in`. Change it to a
 
 #### Effect of cell size on chemical potential differences in SGC ensemble
 
-The default cell size is 20, set in line 3 of `lmp_sgc.in`. Change it to another size and recalibrate the two chemical energy differences. How do they change with the size?
+The default cell size is 10, set in line 3 of `lmp_sgc.in`. Change it to another size and recalibrate the two chemical energy differences. How do they change with the size?
 
 #### Effect of chemical potential differences on WC parameters in VC-SGC ensemble
 
-Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`, and `CoCrNi.lammps.eam`. The first file can be found in `CoCrNi/csro/` in this GitHub repository. To generate the second file, we first run `atomsk_Co.sh` in `CoCrNi/pure_metals` in this GitHub repository, then modify the file `data.Co`:
+Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`, and `CoCrNi.lammps.eam`. The first file can be found in `CoCrNi/csro/` in this GitHub repository. To generate the second file, we first run `atomsk_Co.sh` in `CoCrNi/pure_metals` in this GitHub repository to generate a new file `data.Co`. Then we modify the file `data.Co`:
 
 - Line 4. Change the first number `1` to `3`
 - Line 12 contains the atomic atomic mass (also known as atomic weight) of Co. Add two lines after it, i.e.,
@@ -80,9 +80,9 @@ Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`,
 
 Use [this page](https://en.wikipedia.org/wiki/List_of_chemical_elements) to find out the atomic mass of an element.
 
-It follows that we provide different sets of chemical energy differences calculated in the "Temperature effect" section to the `lmp_vcsgc.in` file, generate the CSRO structrue, and calculate the WC parameters.
+It follows that we provide different sets of chemical energy differences calculated in the "Temperature effect" section to the `lmp_vcsgc.in` file to generate different CSRO structrues and `cn.out` files.
 
-To calculate the WC parameters, build a new directory named `WCP` and move three files there: `cn.out`, `cn.sh`, and `csro.sh`. The last two files can be found in the `wc/` directory in this GitHub repository.
+To calculate their WC parameters, build a new directory named `WCP` and move three files there: `cn.out`, `cn.sh`, and `csro.sh`. The last two files can be found in the `wc/` directory in this GitHub repository.
 
 Run
 
@@ -94,23 +94,27 @@ Then we will find a new directory `cn` and one or more `rdf.*.dat` files in it. 
 	cd cn/
 	sh csro.sh
 	
-Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 7th numbers in that file are &alpha;\_AA, &alpha;\_AB, &alpha;\_AC, &alpha;\_BB, &alpha;\_BC, and &alpha;\_CC, respectively. These are WC parameters. Since the MEA is MoNbTa, A, B, and C are Co, Cr, and Ni, respectively.
+Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 7th numbers in that file are &alpha;\_AA, &alpha;\_AB, &alpha;\_AC, &alpha;\_BB, &alpha;\_BC, and &alpha;\_CC, respectively. These are WC parameters. Since the MEA is CoCrNi, A, B, and C are Co, Cr, and Ni, respectively.
 
 ### BCC MoNbTa
 
-Run MC simulations in SGC ensemble using `lmp_sgc.in` and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in `MoNbTa/csro/` in this GitHub repository. The second file can be found in [another GitHub repository](https://github.com/shuozhixu/CMS_2022).
+First, run hybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory in this GitHub repository. The second file can be found in [another GitHub repository](https://github.com/shuozhixu/CMS_2022).
 
-Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MoNbTa.
+Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MoNbTa, as a function of temperature and cell size.
 
-Follow the procedures above to assess the effects of temperature and cell size on chemical potential differences, as well as the effect of chemical potential differences on WC parameters.
+Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory, the second in the `MoNbTa/random/` directory, both in this GitHub repository.
+
+Then determine the effect of chemical potential differences on WC parameters.
 
 ### HCP HfTiZr
 
-Run MC simulations in SGC ensemble using `lmp_sgc.in` and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the directory `HfTiZr/csro/` in this GitHub repository, while the second in [another GitHub repository](https://github.com/shuozhixu/APLmater_2022).
+First, run MC simulations in SGC ensemble using `lmp_sgc.in` and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the directory `HfTiZr/csro/` in this GitHub repository, while the second in [another GitHub repository](https://github.com/shuozhixu/APLmater_2022).
 
-Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar HfTiZr.
+Then determine the two chemical energy differences you provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar HfTiZr, as a function of temperature and cell size.
 
-Follow the procedures above to assess the effects of temperature and cell size on chemical potential differences, as well as the effect of chemical potential differences on WC parameters.
+Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.HfTiZr_random`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the `HfTiZr/csro/` directory, while the second can be generated by `atomsk_HfTiZr.sh` in the `HfTiZr/random/` directory, both in this GitHub repository.
+
+Then determine the effect of chemical potential differences on WC parameters.
 
 ## The second method
 
