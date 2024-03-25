@@ -4,12 +4,12 @@
 
 In the literature, there are mainly two ways to build the chemical short-range order (CSRO) structures:
 
-- In the first method, a hybrid Monte Carlo (MC) / molecular dynamics (MD) simulation in semi-grand canonical (SGC) ensemble is first conducted to calculate the chemical potential differences among elements; then a hydrid MC/MD simulation in variance constrained semi-grand canonical ensemble (VC-SGC) is conducted to yield the CSRO structure. This method was used by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044) and [Xu et al.](http://dx.doi.org/10.1063/5.0116898), among others.
-- In the second method, an equilibrium MC simulation in NPT ensemble is conducted until the system energy converges. This method was used by [Li et al.](https://doi.org/10.1038/s41524-020-0339-0) and [Zheng et al.](https://doi.org/10.1038/s41524-023-01046-z), among others. [Antillon et al.](https://doi.org/10.1016/j.actamat.2020.02.041) used a slightly modified version in which a hybrid MC/MD simulation was conducted in NPT ensemble.
+- In the first method, a hybrid molecular dynamics (MD) / Monte Carlo (MC) simulation in semi-grand canonical (SGC) ensemble is first conducted to calculate the chemical potential differences among elements; then a hydrid MD/MC simulation in variance constrained semi-grand canonical ensemble (VC-SGC) is conducted to yield the CSRO structure. This method was used by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044) and [Xu et al.](http://dx.doi.org/10.1063/5.0116898), among others.
+- In the second method, a hybrid MD/MC simulation in NPT ensemble is conducted until the system energy converges. [Li et al.](https://doi.org/10.1038/s41524-020-0339-0) and [Zheng et al.](https://doi.org/10.1038/s41524-023-01046-z), among others, attempted one MC swap after each MD step, while [Antillon et al.](https://doi.org/10.1016/j.actamat.2020.02.041), [Huang et al.](https://doi.org/10.1016/j.matdes.2021.109560), and [Chen et al.](https://doi.org/10.1038/s41467-021-25264-5), among others, attempted multiple MC steps every multiple MD steps.
 
 [Please read dozens of papers and answer this: are these the only two ways?]
 
-According to [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385), the two methods yield similar Warren-Cowley (WC) parameters. The first method is faster, but identifying the chemical potential differences is tricky. The second method is much slower, but no need to identify the chemical potential differences.
+According to [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385), the two methods yield similar Warren-Cowley (WC) parameters. The second method is more accurate, but it takes a long time for the energy to converge. The first method is much faster, but identifying the chemical potential differences can be tricky.
 
 The purpose of this project is to answer three questions:
 
@@ -106,7 +106,7 @@ Then we determine the effect of chemical potential differences on WC parameters.
 
 ### HCP HfTiZr
 
-First, run MC simulations in SGC ensemble using `lmp_sgc.in` and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the directory `HfTiZr/csro/` in this GitHub repository, while the second in [another GitHub repository](https://github.com/shuozhixu/APLmater_2022).
+First, run bybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the directory `HfTiZr/csro/` in this GitHub repository, while the second in [another GitHub repository](https://github.com/shuozhixu/APLmater_2022).
 
 Then determine the two chemical energy differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar HfTiZr, as a function of temperature and cell size.
 
@@ -129,21 +129,21 @@ Then we determine the effect of chemical potential differences on WC parameters.
 
 ### CoCrNi
 
-Run a MC simulation in NPT ensemble using `lmp_mc.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory, while the second in the `CoCrNi/random/` directory, both in this GitHub repository.
+Run a hybrid MD/MC simulation in NPT ensemble using `lmp_mcnpt.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory, while the second in the `CoCrNi/random/` directory, both in this GitHub repository.
 
-The simulation will generate a new data file `data.CoCrNi_CSRO` and a file `cn.out`. Use the latter file to calculate the WC parameters.
+The simulation will generate two files: `data.CoCrNi_CSRO` and `cn.out`. Use the second file to calculate the WC parameters. Also use the log file to plot the evolution of `pe` with respect to steps.
 
 ### MoNbTa
 
-Run a MC simulation in NPT ensemble using `lmp_mc.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory, while the second in the `MoNbTa/random/`, both in this GitHub repository.
+Run a hybrid MD/MC simulation in NPT ensemble using `lmp_mcnpt.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory, while the second in the `MoNbTa/random/`, both in this GitHub repository.
 
-The simulation will generate a new data file `data.MoNbTa_CSRO` and a file `cn.out`. Use the latter file to calculate the WC parameters.
+The simulation will generate two files: `data.MoNbTa_CSRO` and `cn.out`. Use the second file to calculate the WC parameters. Also use the log file to plot the evolution of `pe` with respect to steps.
 
 ### HfTiZr
 
-Run a MC simulation in NPT ensemble using `lmp_mc.in`, `data.HfTiZr_random`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the `HfTiZr/csro/` directory, while the second can be generated by `atomsk_HfTiZr.sh` in the `HfTiZr/random/` directory, both in this GitHub repository.
+Run a hybrid MD/MC simulation in NPT ensemble using `lmp_mcnpt.in`, `data.HfTiZr_random`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the `HfTiZr/csro/` directory, while the second can be generated by `atomsk_HfTiZr.sh` in the `HfTiZr/random/` directory, both in this GitHub repository.
 
-The simulation will generate a new data file `data.HfTiZr_CSRO` and a file `cn.out`. Use the latter file to calculate the WC parameters.
+The simulation will generate two files: `data.HfTiZr_CSRO` and `cn.out`. Use the second file to calculate the WC parameters. Also use the log file to plot the evolution of `pe` with respect to steps.
 
 ## Melting point
 
@@ -155,7 +155,7 @@ Data files for random CoCrNi and CSRO CoCrNi built by the first method are from 
 
 #### Random CoCrNi
 
-Run the simulation with files `lmp_mp.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The  first two files can be in the directory `CoCrNi/` in this GitHub repository.
+Run the simulation with files `lmp_mp.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first two files can be in the directory `CoCrNi/` in this GitHub repository.
 
 Once it is finished, we will find a file `avePE.out`. Plot its 2nd and 4th column as the _x_ and _y_ axes, respectively. It should look like one of the curves in Figure 2(b) of [this paper](http://dx.doi.org/10.1098/rspa.2017.0084).
 
