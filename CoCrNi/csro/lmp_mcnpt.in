@@ -1,6 +1,6 @@
 # general variables
-variable	temperature equal 300 #change this to the temperature of interest
-variable	nsteps_run equal 500000
+variable	temperature equal 350 #change this to the temperature of interest
+variable	nsteps_run equal 1000000
 variable	nsteps_npt equal 20000
 
 # general settings
