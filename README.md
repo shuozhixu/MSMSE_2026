@@ -9,12 +9,15 @@ In the literature, there are mainly two ways to build the chemical short-range o
 
 [Please read dozens of papers and answer this: are these the only two ways?]
 
-According to [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385), the two methods yield similar Warren-Cowley (WC) parameters. The second method is more accurate, but it takes a long time for the energy to converge. The first method is much faster, but identifying the chemical potential differences can be tricky.
+According to [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385), the two methods yield similar Warren-Cowley (WC) parameters. The second method is more accurate, but it takes a long time for the energy to converge. The first method is much faster, but identifying the chemical potential differences can be tricky. Indeed, there are generally two methods to identify the chemical potential differences: one being a trial-and-error method used by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044), while the other based on Widom's potential distribution theorem, developed by [Sindzingre et al.](https://doi.org/10.1016/0009-2614(87)87294-9) and described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306).
 
 The purpose of this project is to answer three questions:
 
 - How does the selected temperature and/or the cell size in SGC ensemble affect the chemical potential differences?
 - If we were to generate the CSRO structure at 300 K in VC-SGC ensemble, which chemical potential differences should we use? For example, should we use the chemical potential differences obtained at 300 K or 1500 K in SGC ensemble?
+	- [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385) used the chemical potential differences obtained at 300 K
+	- [Xu et al.](http://dx.doi.org/10.1063/5.0116898) used the chemical potential differences obtained at 1500 K
+	- Which one is better? We may compare both WC parameters results with those from the second method.
 - What is the relation between the melting point of the medium entropy alloy (MEA) and those of individual elements?
 
 The first question, regarding the temperature, was also asked by [Brink et al.](https://doi.org/10.1103/PhysRevB.94.224203) who wrote, for a CoCuFeNi system,
