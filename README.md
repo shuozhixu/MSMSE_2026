@@ -83,6 +83,10 @@ Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`,
 
 It follows that we provide different sets of chemical energy differences calculated in the "Temperature effect" section to the `lmp_vcsgc.in` file to generate different CSRO structures and `cn.out` files.
 
+It is also interesting to see how different sets of chemical energy differences affect the acceptance rate in the MC simulation. For that, we can open the log file and find the first block of data. Then the acceptance rate can be calculated by summing up all `f_mc[1]` prior to step 3000 and divide it by the total sum of all `f_mc[1]` and `f_mc[2]` prior to step 3000, i.e.,
+
+	$\sum$ f_mc[1]
+
 To calculate their WC parameters, build a new directory named `WCP` and move three files there: `cn.out`, `cn.sh`, and `csro.sh`. The last two files can be found in the `wc/` directory in this GitHub repository.
 
 Run
