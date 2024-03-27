@@ -87,6 +87,8 @@ It is also interesting to see how different sets of chemical energy differences 
 
 $\sum$ f_mc[1] / $\sum$ (f_mc[1] + f_mc[2])
 
+The hypothesis is that the closer the chemical energy differences are to the correct ones, the acceptance rate is higher, even though different chemical energy differences might yield the same (or very similar) CSRO.
+
 To calculate their WC parameters, build a new directory named `WCP` and move three files there: `cn.out`, `cn.sh`, and `csro.sh`. The last two files can be found in the `wc/` directory in this GitHub repository.
 
 Run
