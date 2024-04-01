@@ -276,6 +276,32 @@ Follow the same procedure to calculate the melting points of Ti and Zr. Use `ato
 
 In each case, modify `lmp_mp.in` accordingly.
 
+## Lattice parameter
+
+Lattice parameters of random and CSRO CoCrNi and MoNbTa were calculated in [a previous paper](https://doi.org/10.3390/modelling5010019). Here we will calculate the lattice parameter of HfTiZr.
+
+### Random HfTiZr
+
+Run a LAMMPS simulation using `lmp_0K.in`, `data.HfTiZr_random`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The simulation will generate a file `data.HfTiZr_min` upon finished.
+
+HfTiZr has two lattice parameters, $a$ and $c$.
+
+$c$ can be calculated by
+
+	lx/16.
+	
+where
+
+	lx = xhi - xlo
+
+where `xhi` and `xlo` can be found in the first few lines of the data file `data.HfTiZr_min`.
+
+$a$ can be estimated in OVITO by looking into the _x_ axis and measuring the size of the hexagon.
+
+### HfTiZr with CSRO
+
+Repeat the simulation above, but using the data file `data.HfTiZr_CSRO`.
+
 ## References
 
 If you use any files from this GitHub repository, please cite
