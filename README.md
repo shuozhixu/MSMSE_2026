@@ -97,7 +97,11 @@ Run
 
 	sh cn.sh
 	
-Then we will find a new directory `cn` and one or more `rdf.*.dat` files in it. Then move `csro.sh` into the `cn` directory and execute it, i.e.,
+Then we will find a new directory `cn` and a file `rdf.0.dat` in it. Open that file and go to the first line where the third value peaks. In that line, denote the second number as _B_; then denote the second number in the previous line as _A_. Think of a number, any number, between _A_ and _B_, and denote it as _C_. Then edit `csro.sh`:
+
+- line 13. Change `3.0` to _C_
+
+Then move `csro.sh` into the `cn` directory and execute it, i.e.,
 
 	mv csro.sh cn/
 	cd cn/
