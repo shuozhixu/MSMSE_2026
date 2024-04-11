@@ -4,7 +4,7 @@ aveC=0.33333333333333
 
 echo "step a_AA a_AB a_AC a_BB a_BC a_CC" > csro.a1.dat
 
-for file in rdf.*.dat
+for file in cn.out
 do
     s=$(echo "$file" | cut -d'.' -f2)
     echo $s

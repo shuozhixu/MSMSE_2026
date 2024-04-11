@@ -81,6 +81,8 @@ Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`,
 		
 		Atoms # atomic
 
+Another file we may need to modify is `lmp_vcsgc.in`. In line 68, the default cutoff distance for the coordination number calculation is 3 &#8491;. For pure metals, the cutoff distance can be any number between the first nearest neighbor (1NN) distance and the second nearest neighbor (2NN) distance. For alloys, however, the cutoff distance is better taken as the mean value between the 1NN distance and the 2NN distance. Let's denote this cutoff distance as _d_<sub>nn</sub>.
+
 It follows that we provide different sets of chemical energy differences calculated in the "Temperature effect" section to the `lmp_vcsgc.in` file to generate different CSRO structures and `cn.out` files.
 
 It is also interesting to see how different sets of chemical energy differences affect the acceptance rate in the MC simulation. For that, we can open the log file and find the first block of data. Then the acceptance rate can be calculated by summing up all `f_mc[1]` between step _N_<sub>1</sub> and step _N_<sub>2</sub> and divide it by the sum of all `f_mc[1]` and `f_mc[2]` between step _N_<sub>1</sub> and step _N_<sub>2</sub>, i.e.,
@@ -91,20 +93,12 @@ where _N_<sub>1</sub> = 0 and _N_<sub>2</sub> = 3000, or _N_<sub>1</sub> = 11970
 
 The hypothesis is that the closer the chemical energy differences are to the correct ones, the acceptance rate is higher, even though different chemical energy differences might yield the same (or very similar) CSRO.
 
-To calculate their WC parameters, build a new directory named `WCP` and move three files there: `cn.out`, `cn.sh`, and `csro.sh`. The last two files can be found in the `wc/` directory in this GitHub repository.
+To calculate their WC parameters, build a new directory named `WCP` and move two files there: `cn.out` and `csro.sh`. The second file can be found in the `wc/` directory in this GitHub repository.
 
-Run
+Open `cn.out` and go to the first line where the fourth value peaks. Then in the next few lines, the fourth value decreases until it reaches a constant (or a near constant). Look at the range of the second value of each line for which the fourth value is a constant. Make sure that _d_<sub>NN</sub> identified earlier falls into that range. If yes, edit line 13 of `csro.sh` and change `3.0` to _d_<sub>NN</sub>. If not, use an appropriate _d_<sub>NN</sub> in the file `lmp_vcsgc.in` and rerun the hybrid MD/MC simulation in the VC-SGC ensemble. In any case, the same _d_<sub>NN</sub> should be used in the file `lmp_vcsgc.in` and the file `csro.sh`.
 
-	sh cn.sh
-	
-Then we will find a new directory `cn` and a file `rdf.0.dat` in it. Open that file and go to the first line where the third value peaks. In that line, denote the second number as _B_; then denote the second number in the previous line as _A_. Think of a number, any number, between _A_ and _B_, and denote it as _C_. Then edit `csro.sh`:
+Once all is good, run
 
-- line 13. Change `3.0` to _C_
-
-Then move `csro.sh` into the `cn` directory and execute it, i.e.,
-
-	mv csro.sh cn/
-	cd cn/
 	sh csro.sh
 	
 Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 7th numbers in that file are &alpha;\_AA, &alpha;\_AB, &alpha;\_AC, &alpha;\_BB, &alpha;\_BC, and &alpha;\_CC, respectively. These are WC parameters. Since the MEA is CoCrNi, A, B, and C are Ni, Co, and Cr, respectively.
