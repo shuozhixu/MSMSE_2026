@@ -95,13 +95,13 @@ The hypothesis is that the closer the chemical energy differences are to the cor
 
 To calculate their WC parameters, build a new directory named `WCP` and move two files there: `cn.out` and `csro.sh`. The second file can be found in the `wc/` directory in this GitHub repository.
 
-Open `cn.out` and go to the first line where the fourth value peaks. Then in the next few lines, the fourth value decreases until it reaches a constant (or a near constant). Look at the range of the second value of each line for which the fourth value is a constant. Make sure that _d_<sub>NN</sub> identified earlier falls into that range. If yes, edit line 13 of `csro.sh` and change `3.0` to _d_<sub>NN</sub>. If not, use an appropriate _d_<sub>NN</sub> in the file `lmp_vcsgc.in` and rerun the hybrid MD/MC simulation in the VC-SGC ensemble. In any case, the same _d_<sub>NN</sub> should be used in the file `lmp_vcsgc.in` and the file `csro.sh`.
+Open `cn.out` and go to the first line where the third value peaks. Then in the next few lines, the third value decreases to zero while the fourth value reaches a constant. Look at the range of the second value of each line for which the third value is zero. Make sure that _d_<sub>NN</sub> identified earlier falls into that range. If yes, edit line 13 of `csro.sh` and change `3.0` to _d_<sub>NN</sub>. If not, use an appropriate _d_<sub>NN</sub> in the file `lmp_vcsgc.in` and rerun the hybrid MD/MC simulation in the VC-SGC ensemble. In any case, the same _d_<sub>NN</sub> should be used in the file `lmp_vcsgc.in` and the file `csro.sh`.
 
 Once all is good, run
 
 	sh csro.sh
 	
-Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 7th numbers in that file are &alpha;\_AA, &alpha;\_AB, &alpha;\_AC, &alpha;\_BB, &alpha;\_BC, and &alpha;\_CC, respectively. These are WC parameters. Since the MEA is CoCrNi, A, B, and C are Ni, Co, and Cr, respectively.
+Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 7th numbers in that file are &alpha;\_AA, &alpha;\_AB, &alpha;\_AC, &alpha;\_BB, &alpha;\_BC, and &alpha;\_CC, respectively. These are WC parameters. Since the MEA is CoCrNi, A, B, and C are Ni, Co, and Cr, respectively. Note that the WC parameters are calculated within the 1NN distance, i.e., a sphere, instead of a shell.
 
 ### BCC MoNbTa
 
