@@ -81,7 +81,7 @@ Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`,
 		
 		Atoms # atomic
 
-Another file we may need to modify is `lmp_vcsgc.in`. In line 68, the default cutoff distance for the coordination number calculation is 3 &#8491;. For pure metals, the cutoff distance can be any number between the first nearest neighbor (1NN) distance and the second nearest neighbor (2NN) distance. For alloys, however, the cutoff distance is better taken as the mean value between the 1NN distance and the 2NN distance. Let's denote this cutoff distance as _d_<sub>nn</sub>.
+Another file we may need to modify is `lmp_vcsgc.in`. In line 68, the default cutoff distance for the coordination number calculation is 3 &#8491;. For pure metals, the cutoff distance can be any number between the first nearest neighbor (1NN) distance and the second nearest neighbor (2NN) distance. For alloys, however, the cutoff distance is better taken as the mean value between the 1NN distance and the 2NN distance. Let's denote this cutoff distance as _d_<sub>nn</sub>. At this point, we don't know what the 1NN and 2NN distances are for the CSRO structure. However, we could use those distances for the random structure because CSRO does not significantly affect the lattice parameter.
 
 It follows that we provide different sets of chemical energy differences calculated in the "Temperature effect" section to the `lmp_vcsgc.in` file to generate different CSRO structures and `cn.out` files.
 
@@ -138,7 +138,7 @@ Then we determine the effect of chemical potential differences on WC parameters.
 
 ### CoCrNi
 
-Run a hybrid MD/MC simulation in NPT ensemble using `lmp_mcnpt.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory, while the second in the `CoCrNi/random/` directory, both in this GitHub repository.
+Run a hybrid MD/MC simulation in NPT ensemble using `lmp_mcnpt.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory, while the second in the `CoCrNi/random/` directory, both in this GitHub repository. Similar to the first method, we need to make sure that the cutoff distance in line 42 of `lmp_mcnpt.in` is correct.
 
 The simulation will generate two files: `data.CoCrNi_CSRO` and `cn.out`. Use the second file to calculate the WC parameters. Also use the log file to plot the evolution of `pe` with respect to steps.
 
