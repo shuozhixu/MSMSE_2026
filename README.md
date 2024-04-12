@@ -101,7 +101,7 @@ Once all is good, run
 
 	sh csro.sh
 	
-Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 7th numbers in that file are &alpha;\_AA, &alpha;\_AB, &alpha;\_AC, &alpha;\_BB, &alpha;\_BC, and &alpha;\_CC, respectively. These are WC parameters. Since the MEA is CoCrNi, A, B, and C are Ni, Co, and Cr, respectively. Note that the WC parameters are calculated within the 1NN distance, i.e., a sphere, instead of a shell.
+Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 7th numbers in that file are &alpha;\_AA, &alpha;\_AB, &alpha;\_AC, &alpha;\_BB, &alpha;\_BC, and &alpha;\_CC, respectively. These are WC parameters. Since the MEA is CoCrNi, A, B, and C are Ni, Co, and Cr, respectively. Note that the WC parameters are calculated within the 1NN shell, which effectively equals the sphere within the 1NN distance. If we were to account for the 2NN (or higher) WC parameters, a shell, instead of a sphere, should be used.
 
 ### BCC MoNbTa
 
@@ -136,9 +136,11 @@ Then we determine the effect of chemical potential differences on WC parameters.
 
 ## The second method
 
+Similar to the first method, in each alloy, we need to make sure that the cutoff distance in line 42 of `lmp_mcnpt.in` is correct.
+
 ### CoCrNi
 
-Run a hybrid MD/MC simulation in NPT ensemble using `lmp_mcnpt.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory, while the second in the `CoCrNi/random/` directory, both in this GitHub repository. Similar to the first method, we need to make sure that the cutoff distance in line 42 of `lmp_mcnpt.in` is correct.
+Run a hybrid MD/MC simulation in NPT ensemble using `lmp_mcnpt.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory, while the second in the `CoCrNi/random/` directory, both in this GitHub repository.
 
 The simulation will generate two files: `data.CoCrNi_CSRO` and `cn.out`. Use the second file to calculate the WC parameters. Also use the log file to plot the evolution of `pe` with respect to steps.
 
