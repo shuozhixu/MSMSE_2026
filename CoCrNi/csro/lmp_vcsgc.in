@@ -22,7 +22,7 @@ boundary	p p p
 atom_style	atomic
 
 # set up structure
-read_data       data.Co   #######?
+read_data       data.Ni   #######?
 
 # set up interaction
 pair_style eam/alloy
@@ -56,7 +56,7 @@ dump 		1 all custom 400000 mc.*.dump id type x y z
 
 run		${nsteps_run}
 
-write_data      data.MoNbTa_CSRO_HT   #######?
+write_data      data.CoCrNi_CSRO_HT   #######?
 
 uncompute 2
 unfix  integrate
