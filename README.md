@@ -100,7 +100,7 @@ Then, modify the file `lmp_vcsgc.in` in the `MoNbTa/csro/` directory in the othe
 - Replace all `Mo`, `Nb`, and `Ta` with `Hf`, `Nb`, and `Ta`, respectively; the replacement should be case-sensitive, e.g., don’t replace `mo` in the word `thermo` with another element
 - Change line 29 to
 	`pair_coeff * * HfMoNbTaTiVWZr_Zhou04.eam.alloy Hf Nb Ta`
-- Change the two chemical potential differences in lines 10 and 11 to the correct values
+- Change the two chemical potential differences in lines 10 and 11 to the opposite of the correct values
 
 Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Hf` and `HfMoNbTaTiVWZr_Zhou04.eam.alloy`. Again, when necessary, modify `lmp_psc.batch` to include the correct input file name in line 30.
 
