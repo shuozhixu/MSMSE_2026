@@ -7,22 +7,28 @@ In the literature, there are mainly two ways to build the chemical short-range o
 - In the first method, a hybrid molecular dynamics (MD) / Monte Carlo (MC) simulation in semi-grand canonical (SGC) ensemble is first conducted to calculate the chemical potential differences among elements; then a hydrid MD/MC simulation in variance constrained semi-grand canonical ensemble (VC-SGC) is conducted to yield the CSRO structure. This method was used by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044) and [Xu et al.](http://dx.doi.org/10.1063/5.0116898), among others. Let's denote this method as the SGC method.
 - In the second method, a hybrid MD/MC simulation in NPT ensemble is conducted until the system energy converges. [Li et al.](https://doi.org/10.1038/s41524-020-0339-0) and [Zheng et al.](https://doi.org/10.1038/s41524-023-01046-z), among others, attempted one MC swap after each MD step, while [Antillon et al.](https://doi.org/10.1016/j.actamat.2020.02.041), [Huang et al.](https://doi.org/10.1016/j.matdes.2021.109560), and [Chen et al.](https://doi.org/10.1038/s41467-021-25264-5), among others, attempted multiple MC steps every multiple MD steps. Let's denote this method as the NPT method.
 
+The NPT method is more accurate, but it takes a long time for the energy to converge. The SGC method is much faster, but identifying the chemical potential differences can be tricky and costly. One way to identify the chemical potential differences is through trial-and-error, e.g., see [Utt et al.](https://doi.org/10.1016/j.actamat.2019.12.031) and [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044)
+
 [Please read dozens of papers and answer this: are these the only two methods?]
 
-According to [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385), the two methods yield similar Warren-Cowley (WC) parameters. The NPT method is more accurate, but it takes a long time for the energy to converge. The SGC method is much faster, but identifying the chemical potential differences can be tricky and costly. Indeed, there are generally two methods to identify the chemical potential differences: one being a trial-and-error method used by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044), while the other based on Widom's potential distribution theorem, developed by [Sindzingre et al.](https://doi.org/10.1016/0009-2614(87)87294-9) and described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306).
+[Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385) combined the two methods, following three steps:
 
-The purpose of this project is to answer the following four questions:
+- The NPT method was first employed to generate a structure with some CSRO
+- Widom's potential distribution theorem, developed by [Sindzingre et al.](https://doi.org/10.1016/0009-2614(87)87294-9) and described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306), was then applied to calculate the chemical potential differences of the CSRO structure
+- The chemical potential differences are then adopted in VC-SGC simulations to obtain the final CSRO structure.
 
-- Are the two chemical potential differences unique for a specific MEA?
+They found that the NPT method and the combined method yielded similar Warren-Cowley (WC) parameters.
+
+The purpose of this project is to answer the following six questions:
+
+- Are chemical potential differences unique for a specific MEA?
 - Does the chemical potential difference between the same two elements vary across different MEAs?
 - How does the selected temperature and/or the cell size in SGC ensemble affect the chemical potential differences?
 - If we were to generate the CSRO structure at 300 K in VC-SGC ensemble, which chemical potential differences should we use? For example, should we use the chemical potential differences obtained at 300 K or 1500 K in SGC ensemble?
 	- [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385) used the chemical potential differences obtained at 300 K
 	- [Xu et al.](http://dx.doi.org/10.1063/5.0116898) used the chemical potential differences obtained at 1500 K
-
-The third question, regarding the temperature, was also asked by [Brink et al.](https://doi.org/10.1103/PhysRevB.94.224203) who wrote, for a CoCuFeNi system,
-
-"We performed this investigation at 800 K because this makes it easier to find a miscible alloy: The _TS_ term due to chemical disorder dominates the thermodynamics of the system. This is a reasonable facsimile of the experimental synthesis, which often starts from the melt. If this alloy, and HEAs in general, are still miscible at lower temperatures –– or if they are simply kinetically trapped during quenching –– is an important unsolved question which lies beyond the scope of this work."
+- Using Widom's theorem, is the chemical potential difference the same between a random structure and a CSRO structure?
+- Is the chemical potential difference calculated by the trial-and-error method on the random structure the same as that by Widom's theorem?
 
 Please read the following journal articles to understand the CSRO generation methods.
 
@@ -100,7 +106,7 @@ Then, modify the file `lmp_vcsgc.in` in the `MoNbTa/csro/` directory in the othe
 - Replace all `Mo`, `Nb`, and `Ta` with `Hf`, `Nb`, and `Ta`, respectively; the replacement should be case-sensitive, e.g., don’t replace `mo` in the word `thermo` with another element
 - Change line 29 to
 	`pair_coeff * * HfMoNbTaTiVWZr_Zhou04.eam.alloy Hf Nb Ta`
-- Change the two chemical potential differences in lines 10 and 11 to the opposite of the correct values
+- Change the two chemical potential differences in lines 10 and 11 to the opposite of the values identified earlier
 
 Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Hf` and `HfMoNbTaTiVWZr_Zhou04.eam.alloy`. Again, when necessary, modify `lmp_psc.batch` to include the correct input file name in line 30.
 
