@@ -19,7 +19,7 @@ The NPT method is more accurate, but it takes a long time for the energy to conv
 
 They found that the NPT method and the combined method yielded similar Warren-Cowley (WC) parameters.
 
-The purpose of this project is to answer the following six questions:
+Using the same 21 medium entropy alloys (MEAs) that were studied in [a previous project](https://github.com/shuozhixu/JAP_2025), this project aims to answer the following six questions:
 
 - Are chemical potential differences unique for a specific MEA?
 - Does the chemical potential difference between the same two elements vary across different MEAs?
@@ -29,6 +29,8 @@ The purpose of this project is to answer the following six questions:
 	- [Xu et al.](http://dx.doi.org/10.1063/5.0116898) used the chemical potential differences obtained at 1500 K
 - Using Widom's theorem, is the chemical potential difference the same between a random structure and a CSRO structure?
 - Is the chemical potential difference calculated by the trial-and-error method on the random structure the same as that by Widom's theorem?
+
+Among the 21 alloys, there is one face-centered cubic (FCC) alloy, one hexagonal close-packed (HCP) alloy, and 19 body-centered cubic (BCC) alloys.
 
 Please read the following journal articles to understand the CSRO generation methods.
 
@@ -54,15 +56,13 @@ Once the `sh` run is finished, we will find a file `lmp_mpi` in the `lammps_mbmc
 
 Jobs on OSCER can be submitted using sbatch files from [LAMMPSatOU](https://github.com/ANSHURAJ11/LAMMPSatOU); those on Bridges-2 can be submitted using `lmp_psc.batch` in this GitHub repository.
 
-A series of medium entropy alloys (MEAs), in face-centered cubic (FCC), body-centered cubic (BCC), or hexagonal close-packed (HCP) lattices, will be considered.
-
 ## The first question
 
 We will use NbTaTi and TaVW as examples. This is done in [another project](https://github.com/tannercabaniss/Comp_Mat_Sci_Proj_Help). If the answer is no, do they lead to CSRO structures with different WC parameters?
 
 ## The second question
 
-Th answer is yes, see the chemical potential differences for a series of MEAs in the file `mu.txt` in this GitHub repository. They were calculated at 1500 K using a cell size of 10. They were calculated by following the following steps. Take HfNbTa as an example.
+Th answer is yes, see the chemical potential differences for a series of MEAs in the file `mu.txt` in this GitHub repository. They were calculated at 1500 K using a cell size of 10.
 
 ### Chemical potential differences
 
@@ -74,9 +74,9 @@ First, modify the file `lmp_sgc.in` in the `MoNbTa/csro/` directory in [a previo
 
 - Replace all `Mo`, `Nb`, and `Ta` with `Hf`, `Nb`, and `Ta`, respectively; the replacement should be case-sensitive, e.g., don’t replace `mo` in the word `thermo` with another element
 - Change line 28 to
-	`pair_coeff * * HfMoNbTaTiVWZr_Zhou04.eam.alloy Hf Nb Ta`
+	`pair_coeff * * HfMoNbTaTiVWZr_Mubassira2025.eam.alloy Hf Nb Ta`
 
-Submit the job using `lmp_sgc.in` and `HfMoNbTaTiVWZr_Zhou04.eam.alloy`. The last two files can be found in this GitHub repository. Whenever necessary, modify `lmp_psc.batch` to include the correct input file name in line 30.
+Submit the job using `lmp_sgc.in` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The second file can be found in [another GitHub repository](https://github.com/shuozhixu/JAP_2025). Whenever necessary, modify `lmp_psc.batch` to include the correct input file name in line 30.
 
 ### Build the CSRO structure
 
@@ -99,21 +99,21 @@ After we run the modified atomsk script, we will find a new file `data.Hf`. Make
 		
 		Atoms # atomic
 
-Use [this page](https://en.wikipedia.org/wiki/List_of_chemical_elements) to find out the atomic mass of an element.
+Refer to [this page](https://en.wikipedia.org/wiki/List_of_chemical_elements) for the atomic mass of an element.
 
 Then, modify the file `lmp_vcsgc.in` in the `MoNbTa/csro/` directory in the other GitHub repository.
 
 - Replace all `Mo`, `Nb`, and `Ta` with `Hf`, `Nb`, and `Ta`, respectively; the replacement should be case-sensitive, e.g., don’t replace `mo` in the word `thermo` with another element
 - Change line 29 to
-	`pair_coeff * * HfMoNbTaTiVWZr_Zhou04.eam.alloy Hf Nb Ta`
+	`pair_coeff * * HfMoNbTaTiVWZr_Mubassira2025.eam.alloy Hf Nb Ta`
 - Change the two chemical potential differences in lines 10 and 11 to the opposite of the values identified earlier
 
-Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Hf` and `HfMoNbTaTiVWZr_Zhou04.eam.alloy`. Again, when necessary, modify `lmp_psc.batch` to include the correct input file name in line 30.
+Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Hf` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. Again, when necessary, modify `lmp_psc.batch` to include the correct input file name in line 30.
 
 
 ## The third and fourth questions
 
-To answer the fourth question, we can compare the WC parameters obtained through each set of chemical potential differences (which are used in the SGC method) with those obtained through the NPT method.
+To answer the third and fourth question, we will compare the WC parameters obtained through each set of chemical potential differences (which are used in the SGC method) with [those obtained through the NPT method](https://github.com/shuozhixu/JAP_2025).
 
 ### The SGC method
 
@@ -199,27 +199,9 @@ Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `d
 
 Then we determine the effect of chemical potential differences on WC parameters.
 
-### The NPT method
+## The fifth question
 
-Similar to the SGC method, in each alloy, we need to make sure that the cutoff distance in line 42 of `lmp_mcnpt.in` is correct.
-
-#### FCC CoCrNi
-
-Run a hybrid MD/MC simulation in NPT ensemble using `lmp_mcnpt.in`, `data.CoCrNi_gsfe_random`, and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory, while the second in the `CoCrNi/random/` directory, both in this GitHub repository.
-
-The simulation will generate two files: `data.CoCrNi_CSRO` and `cn.out`. Use the second file to calculate the WC parameters. Also use the log file to plot the evolution of `pe` with respect to steps.
-
-#### BCC MoNbTa
-
-Run a hybrid MD/MC simulation in NPT ensemble using `lmp_mcnpt.in`, `data.MoNbTa_random`, and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory, while the second in the `MoNbTa/random/`, both in this GitHub repository.
-
-The simulation will generate two files: `data.MoNbTa_CSRO` and `cn.out`. Use the second file to calculate the WC parameters. Also use the log file to plot the evolution of `pe` with respect to steps.
-
-#### HCP HfTiZr
-
-Run a hybrid MD/MC simulation in NPT ensemble using `lmp_mcnpt.in`, `data.HfTiZr_random`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the `HfTiZr/csro/` directory, while the second can be generated by `atomsk_HfTiZr.sh` in the `HfTiZr/random/` directory, both in this GitHub repository.
-
-The simulation will generate two files: `data.HfTiZr_CSRO` and `cn.out`. Use the second file to calculate the WC parameters. Also use the log file to plot the evolution of `pe` with respect to steps.
+## The sixth question
 
 ## Reference
 
