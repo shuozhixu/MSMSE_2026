@@ -26,7 +26,7 @@ read_data       data.Hf   #######?
 
 # set up interaction
 pair_style eam/alloy
-pair_coeff * * HfNbTaTiZr_Xu2022.eam.alloy Hf Ti Zr #change to proper elements
+pair_coeff * * HfMoNbTaTiVWZr_Mubassira2025.eam.alloy Hf Ti Zr #change to proper elements
 
 timestep	0.0025
 

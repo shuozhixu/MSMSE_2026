@@ -15,7 +15,7 @@ read_data data.HfTiZr_random
 
 # ----------------------- FORCE FIELDS -----------------------
 pair_style eam/alloy
-pair_coeff * * HfNbTaTiZr_Xu2022.eam.alloy Hf Ti Zr #change to proper elements
+pair_coeff * * HfMoNbTaTiVWZr_Mubassira2025.eam.alloy Hf Ti Zr #change to proper elements
 # ------------------------- SETTINGS --------------------------
 timestep 0.001
 delete_atoms overlap 2 all all
