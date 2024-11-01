@@ -9,8 +9,6 @@ In the literature, there are mainly two ways to build the chemical short-range o
 
 The NPT method is more accurate, but it takes a long time for the energy to converge. The SGC method is much faster, but identifying the chemical potential differences can be tricky and costly. One way to identify the chemical potential differences is through trial-and-error, e.g., see [Utt et al.](https://doi.org/10.1016/j.actamat.2019.12.031) and [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044)
 
-[Please read dozens of papers and answer this: are these the only two methods?]
-
 [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385) combined the two methods, following three steps:
 
 - The NPT method was first employed to generate a structure with some CSRO
@@ -30,7 +28,7 @@ Using the same 21 medium entropy alloys (MEAs) that were studied in [a previous 
 - Using Widom's theorem, is the chemical potential difference the same between a random structure and a CSRO structure?
 - Is the chemical potential difference calculated by the trial-and-error method on the random structure the same as that by Widom's theorem?
 
-Among the 21 alloys, there is one face-centered cubic (FCC) alloy, one hexagonal close-packed (HCP) alloy, and 19 body-centered cubic (BCC) alloys.
+Among the 21 alloys, there is one face-centered cubic (FCC) alloy, one hexagonal close-packed (HCP) alloy, and 19 body-centered cubic (BCC) alloys. Two embedded-atom method (EAM) potentials are used. The first one is for CoCrNi, `CoCrNi.lammps.eam`, which is in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024). The second one is for all other alloys, `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`, which can be found in [a third GitHub repository](https://github.com/shuozhixu/JAP-EAM_2025).
 
 Please read the following journal articles to understand the CSRO generation methods.
 
@@ -62,76 +60,27 @@ We will use NbTaTi and TaVW as examples. This is done in [another project](https
 
 ## The second question
 
-Th answer is yes, see the chemical potential differences for a series of MEAs in the file `mu.txt` in this GitHub repository. They were calculated at 1500 K using a cell size of 10.
+Th answer is yes, see the chemical potential differences for all 21 MEAs in the file `mu-1500K.txt` in this GitHub repository. They were calculated at 1500 K using a cell size of 10, using the code in [another GitHub repository](https://github.com/BlacklightCraft/nem-explorer). We need to obtain another set of chemical potential differences for all 21 MEAs at 300 K using a cell size of 10.
 
-### Chemical potential differences
+## The third question
 
-Among the 18 MEAs, the chemical potential differences for 12 MEAs can be found in the file `mu.txt` in this GitHub repository.
+We will use CoCrNi, MoNbTa, and HfTiZr as examples.
 
-Here, we calculate the two chemical potential differences for each of the remaining 6 MEAs: HfNbTa, MoTaTi, MoNbV, MoNbW, MoTaV, NbTaV.
+### FCC CoCrNi
 
-First, modify the file `lmp_sgc.in` in the `MoNbTa/csro/` directory in [a previous GitHub repository](https://github.com/shuozhixu/Modelling_2024). Take HfNbTa as an example:
-
-- Replace all `Mo`, `Nb`, and `Ta` with `Hf`, `Nb`, and `Ta`, respectively; the replacement should be case-sensitive, e.g., don’t replace `mo` in the word `thermo` with another element
-- Change line 28 to
-	`pair_coeff * * HfMoNbTaTiVWZr_Mubassira2025.eam.alloy Hf Nb Ta`
-
-Submit the job using `lmp_sgc.in` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The second file can be found in [another GitHub repository](https://github.com/shuozhixu/JAP_2025). Whenever necessary, modify `lmp_psc.batch` to include the correct input file name in line 30.
-
-### Build the CSRO structure
-
-Here, we build the CSRO structures using the SGC method for the remaining 17 MEAs.
-
-First, modify the file `atomsk_Mo.sh` in the `MoNbTa/csro/` directory in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
-
-- Replace `Mo` with the first element in the MEA, i.e., `Hf`
-
-After we run the modified atomsk script, we will find a new file `data.Hf`. Make two changes to that file:
-
-- Line 4. Change the first number `1` to `3`
-- Line 12 contains the atomic atomic mass (also known as atomic weight) of Nb. Add two lines after it, i.e.,
-
-		Masses
-		
-		1   178.49    # Hf
-		2   92.9063   # Nb
-		3   180.95    # Ta
-		
-		Atoms # atomic
-
-Refer to [this page](https://en.wikipedia.org/wiki/List_of_chemical_elements) for the atomic mass of an element.
-
-Then, modify the file `lmp_vcsgc.in` in the `MoNbTa/csro/` directory in the other GitHub repository.
-
-- Replace all `Mo`, `Nb`, and `Ta` with `Hf`, `Nb`, and `Ta`, respectively; the replacement should be case-sensitive, e.g., don’t replace `mo` in the word `thermo` with another element
-- Change line 29 to
-	`pair_coeff * * HfMoNbTaTiVWZr_Mubassira2025.eam.alloy Hf Nb Ta`
-- Change the two chemical potential differences in lines 10 and 11 to the opposite of the values identified earlier
-
-Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Hf` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. Again, when necessary, modify `lmp_psc.batch` to include the correct input file name in line 30.
-
-
-## The third and fourth questions
-
-To answer the third and fourth question, we will compare the WC parameters obtained through each set of chemical potential differences (which are used in the SGC method) with [those obtained through the NPT method](https://github.com/shuozhixu/JAP_2025).
-
-### The SGC method
-
-#### FCC CoCrNi
-
-Run hybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory in this GitHub repository while the second file can be found in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
+Run hybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory in this GitHub repository.
 
 Then determine the two chemical energy differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar CoCrNi.
 
-##### Effect of temperature on chemical potential differences in SGC ensemble
+#### Effect of temperature on chemical potential differences in SGC ensemble
 
 The default temperature is 1500 K, set in line 2 of `lmp_sgc.in`. Change it to another temperature and recalibrate the two chemical energy differences. How do they change with the temperature? Should the temperature be sufficiently high for the two chemical energy differences to converge? If yes, how high should the temperature be? For example, half the melting point?
 
-##### Effect of cell size on chemical potential differences in SGC ensemble
+#### Effect of cell size on chemical potential differences in SGC ensemble
 
 The default cell size is 10, set in line 3 of `lmp_sgc.in`. Change it to another size and recalibrate the two chemical energy differences. How do they change with the size?
 
-##### Effect of chemical potential differences on WC parameters in VC-SGC ensemble
+#### Effect of chemical potential differences on WC parameters in VC-SGC ensemble
 
 Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`, and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory in this GitHub repository. For the second file, we first run `atomsk_Co.sh` in the `CoCrNi/pure_metals/` directory in this GitHub repository to generate a new file `data.Co`. Then we modify the file `data.Co`:
 
@@ -168,23 +117,23 @@ Once all is good, run
 	
 Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 7th numbers in that file are &alpha;\_AA, &alpha;\_AB, &alpha;\_AC, &alpha;\_BB, &alpha;\_BC, and &alpha;\_CC, respectively. These are WC parameters. Since the MEA is CoCrNi, A, B, and C are Ni, Co, and Cr, respectively. Note that the WC parameters are calculated within the 1NN shell, which effectively equals the sphere within the 1NN distance. If we were to account for the 2NN (or higher) WC parameters, a shell, instead of a sphere, should be used.
 
-#### BCC MoNbTa
+### BCC MoNbTa
 
-First, run hybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory in this GitHub repository. The second file can be found in [another GitHub repository](https://github.com/shuozhixu/CMS_2022).
+First, run hybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory in this GitHub repository.
 
 Then determine the two chemical energy differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MoNbTa, as a function of temperature and cell size.
 
-Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Mo`, and `CrMoNbTaVW_Xu2022.eam.alloy`. The first file can be found in the `MoNbTa/csro/` in this GitHub repository. For the second file, we first run `atomsk_Mo.sh` in the `MoNbTa/pure_metals/` directory in this GitHub repository to generate a new file `data.Mo`. Then we modify the file `data.Mo` following [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
+Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Mo`, and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the `MoNbTa/csro/` in this GitHub repository. For the second file, we first run `atomsk_Mo.sh` in the `MoNbTa/pure_metals/` directory in this GitHub repository to generate a new file `data.Mo`. Then we modify the file `data.Mo` following [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
 
 Then we determine the effect of chemical potential differences on WC parameters.
 
-#### HCP HfTiZr
+### HCP HfTiZr
 
-First, run bybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the directory `HfTiZr/csro/` in this GitHub repository, while the second in [another GitHub repository](https://github.com/shuozhixu/APLmater_2022).
+First, run bybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the directory `HfTiZr/csro/` in this GitHub repository.
 
 Then determine the two chemical energy differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar HfTiZr, as a function of temperature and cell size.
 
-Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Hf`, and `HfNbTaTiZr_Xu2022.eam.alloy`. The first file can be found in the `HfTiZr/csro/` directory in this GitHub repository. For the second file, we first run `atomsk_Hf.sh` in the `HfTiZr/pure_metals/` directory in this GitHub repository to generate a new file `data.Hf`. Then we modify the file `data.Hf`:
+Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Hf`, and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the `HfTiZr/csro/` directory in this GitHub repository. For the second file, we first run `atomsk_Hf.sh` in the `HfTiZr/pure_metals/` directory in this GitHub repository to generate a new file `data.Hf`. Then we modify the file `data.Hf`:
 
 - Line 4. Change the first number `1` to `3`
 - Line 12 contains the atomic atomic mass (also known as atomic weight) of Hf. Add two lines after it, i.e.,
@@ -198,6 +147,44 @@ Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `d
 		Atoms # atomic
 
 Then we determine the effect of chemical potential differences on WC parameters.
+
+## The fourth question
+
+We will compare the WC parameters obtained through chemical potential differences calculated at different temperatures with the WC parameters obtained through [the NPT method](https://github.com/shuozhixu/JAP-EAM_2025).
+
+For CoCrNi, MoNbTa, and HfTiZr, we will test different chemical potential differences calculated at many temperatures. For each of the other 18 BCC alloys, we will test chemical potential differences calculated at 300 K and 1500 K, respectively.
+
+### Build the CSRO structure
+
+Here, we build the CSRO structures using the SGC method for all 18 BCC MEAs.
+
+First, modify the file `atomsk_Mo.sh` in the `MoNbTa/csro/` directory in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
+
+- Replace `Mo` with the first element in the MEA, i.e., `Hf`
+
+After we run the modified atomsk script, we will find a new file `data.Hf`. Make two changes to that file:
+
+- Line 4. Change the first number `1` to `3`
+- Line 12 contains the atomic atomic mass (also known as atomic weight) of Nb. Add two lines after it, i.e.,
+
+		Masses
+		
+		1   178.49    # Hf
+		2   92.9063   # Nb
+		3   180.95    # Ta
+		
+		Atoms # atomic
+
+Refer to [this page](https://en.wikipedia.org/wiki/List_of_chemical_elements) for the atomic mass of an element.
+
+Then, modify the file `lmp_vcsgc.in` in the `MoNbTa/csro/` directory in the other GitHub repository.
+
+- Replace all `Mo`, `Nb`, and `Ta` with `Hf`, `Nb`, and `Ta`, respectively; the replacement should be case-sensitive, e.g., don’t replace `mo` in the word `thermo` with another element
+- Change line 29 to
+	`pair_coeff * * HfMoNbTaTiVWZr_Mubassira2025.eam.alloy Hf Nb Ta`
+- Change the two chemical potential differences in lines 10 and 11 to the opposite of the values identified earlier
+
+Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Hf` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. Again, when necessary, modify `lmp_psc.batch` to include the correct input file name in line 30.
 
 ## The fifth question
 

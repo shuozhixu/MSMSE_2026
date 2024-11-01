@@ -1,5 +1,4 @@
-1500 K SGC
-		mu1	mu2	three concentrations
+	mu1	mu2	three concentrations
 CoCrNi	-0.021	0.32	xx xx xx
 HfTiZr
 HfNbTa	
