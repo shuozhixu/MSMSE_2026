@@ -17,7 +17,7 @@ The NPT method is more accurate, but it takes a long time for the energy to conv
 
 They found that the NPT method and the combined method yielded similar Warren-Cowley (WC) parameters.
 
-Using the same 21 medium entropy alloys (MEAs) that were studied in [a previous project](https://github.com/shuozhixu/JAP_2025), this project aims to answer the following six questions:
+Using the same 21 medium entropy alloys (MEAs) that were studied in [a previous project](https://github.com/shuozhixu/CMS-EAM_2025), this project aims to answer the following six questions:
 
 - Are chemical potential differences unique for a specific MEA?
 - Does the chemical potential difference between the same two elements vary across different MEAs?
@@ -28,7 +28,7 @@ Using the same 21 medium entropy alloys (MEAs) that were studied in [a previous 
 - Using Widom's theorem, is the chemical potential difference the same between a random structure and a CSRO structure?
 - Is the chemical potential difference calculated by the trial-and-error method on the random structure the same as that by Widom's theorem?
 
-Among the 21 alloys, there is one face-centered cubic (FCC) alloy, one hexagonal close-packed (HCP) alloy, and 19 body-centered cubic (BCC) alloys. Two embedded-atom method (EAM) potentials are used. The first one is for CoCrNi, `CoCrNi.lammps.eam`, which is in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024). The second one is for all other alloys, `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`, which can be found in [a third GitHub repository](https://github.com/shuozhixu/JAP-EAM_2025).
+Among the 21 alloys, there is one face-centered cubic (FCC) alloy, one hexagonal close-packed (HCP) alloy, and 19 body-centered cubic (BCC) alloys. Two embedded-atom method (EAM) potentials are used. The first one is for CoCrNi, `CoCrNi.lammps.eam`, which is in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024). The second one is for all other alloys, `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`, which can be found in [a third GitHub repository](https://github.com/shuozhixu/CMS-EAM_2025).
 
 Please read the following journal articles to understand the CSRO generation methods.
 
@@ -150,7 +150,7 @@ Then we determine the effect of chemical potential differences on WC parameters.
 
 ## The fourth question
 
-We will compare the WC parameters obtained through chemical potential differences calculated at different temperatures with the WC parameters obtained through [the NPT method](https://github.com/shuozhixu/JAP-EAM_2025).
+We will compare the WC parameters obtained through chemical potential differences calculated at different temperatures with the WC parameters obtained through [the NPT method](https://github.com/shuozhixu/CMS-EAM_2025).
 
 For CoCrNi, MoNbTa, and HfTiZr, we will test different chemical potential differences calculated at many temperatures. For each of the other 18 BCC alloys, we will test chemical potential differences calculated at 300 K and 1500 K, respectively.
 
