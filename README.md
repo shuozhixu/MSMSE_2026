@@ -7,12 +7,12 @@ In the literature, there are mainly two ways to build the chemical short-range o
 - In the first method, a hybrid molecular dynamics (MD) / Monte Carlo (MC) simulation in a variance constrained semi-grand canonical (VC-SGC) ensemble is conducted to yield the CSRO structure. This approach was proposed by [Sadigh and Erhart](https://doi.org/10.1103/PhysRevB.86.134204). The chemical potenetial differences among elements, which are needed in the VC-SGC simulation, were calculated in hybrid MD/MC simulations in semi-grand canonical (SGC) ensemble by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044) and [Xu et al.](http://dx.doi.org/10.1063/5.0116898), among others. Let's denote this method as the SGC method.
 - In the second method, a hybrid MD/MC simulation in NPT ensemble is conducted until the system energy converges. [Li et al.](https://doi.org/10.1038/s41524-020-0339-0) and [Zheng et al.](https://doi.org/10.1038/s41524-023-01046-z), among others, attempted one MC swap after each MD step, while [Antillon et al.](https://doi.org/10.1016/j.actamat.2020.02.041), [Huang et al.](https://doi.org/10.1016/j.matdes.2021.109560), and [Chen et al.](https://doi.org/10.1038/s41467-021-25264-5), among others, attempted multiple MC steps every multiple MD steps. Let's denote this method as the NPT method.
 
-The NPT method is more accurate, but it takes a long time for the energy to converge. The SGC method is much faster, but identifying the chemical potential differences can be tricky and costly. One way to identify the chemical potential differences is through trial-and-error, e.g., see [Utt et al.](https://doi.org/10.1016/j.actamat.2019.12.031) and [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044)
+The NPT method is more accurate, but it takes a long time for the energy to converge. The SGC method is much faster, but identifying the chemical potential differences can be tricky and costly. One way to identify the chemical potential differences is through brute force, e.g., see [Utt et al.](https://doi.org/10.1016/j.actamat.2019.12.031) and [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044)
 
 [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385) combined the two methods, following three steps:
 
 - The NPT method was first employed to generate a structure with some CSRO
-- Widom's potential distribution theorem, developed by [Sindzingre et al.](https://doi.org/10.1016/0009-2614(87)87294-9) and described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306), was then applied to calculate the chemical potential differences of the CSRO structure
+- The extended Widom's potential distribution method, developed by [Sindzingre et al.](https://doi.org/10.1016/0009-2614(87)87294-9) based on [Widom's original method](https://doi.org/10.1021/j100395a005), was then applied to calculate the chemical potential differences of the CSRO structure
 - The chemical potential differences are then adopted in VC-SGC simulations to obtain the final CSRO structure.
 
 They found that the NPT method and the combined method yielded similar Warren-Cowley (WC) parameters.
@@ -26,7 +26,7 @@ Using the same 21 medium entropy alloys (MEAs) that were studied in [a previous 
 	- [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385) used the chemical potential differences obtained at 300 K
 	- [Xu et al.](http://dx.doi.org/10.1063/5.0116898) used the chemical potential differences obtained at 1500 K
 - Using Widom's theorem, is the chemical potential difference the same between a random structure and a CSRO structure?
-- Is the chemical potential difference calculated by the trial-and-error method on the random structure the same as that by Widom's theorem?
+- Is the chemical potential difference calculated by the brute force method on the random structure the same as that by Widom's theorem?
 
 Among the 21 alloys, there is one face-centered cubic (FCC) alloy, one hexagonal close-packed (HCP) alloy, and 19 body-centered cubic (BCC) alloys. Two embedded-atom method (EAM) potentials are used. The first one is for CoCrNi, `CoCrNi.lammps.eam`, which is in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024). The second one is for all other alloys, `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`, which can be found in [a third GitHub repository](https://github.com/shuozhixu/CMS-EAM_2025).
 
@@ -186,9 +186,9 @@ Then, modify the file `lmp_vcsgc.in` in the `MoNbTa/csro/` directory in the othe
 
 Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Hf` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. Again, when necessary, modify `lmp_psc.batch` to include the correct input file name in line 30.
 
-## The fifth question
+## The fifth and sixth questions
 
-## The sixth question
+A numerical implemenation of the extended Widom's method is described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306), as the "Widom test particle method". Following the steps there to calculate the chemical potential difference, starting with either random or CSRO structure. Compare results with those obtained by the brute force method.
 
 ## Reference
 
