@@ -32,10 +32,9 @@ Among the 21 alloys, there is one face-centered cubic (FCC) alloy, one hexagonal
 
 Please read the following journal articles to understand the CSRO generation methods.
 
-- Subah Mubassira, Mahshad Fani, Anshu Raj, Cliff Hirt, Richard S. Brinlee, Amin Poozesh, Wu-Rong Jian, Saeed Zare Chavoshi, Chanho Lee, Shuozhi Xu, [Chemical short-range order and its influence on selected properties of non-dilute random alloys](https://doi.org/10.1016/j.commatsci.2024.113587), Comput. Mater. Sci. 248 (2025) 113587
 - Subah Mubassira, Wu-Rong Jian, Shuozhi Xu, [Effects of chemical short‑range order and temperature on basic structure parameters and stacking fault energies in multi‑principal element alloys](https://doi.org/10.3390/modelling5010019), Modelling 5 (2024) 352--366
-- Kevin Chu, Edwin Antillon, Colin Stewart, Keith Knipling, Patrick Callahan, Sanne Wu, David Rowenhorst, David L. McDowell, [Investigation of chemical short range order strengthening in a model Fe–12Ni–18Cr (at.%) stainless steel alloy: A modeling and experimental study](https://doi.org/10.1016/j.actamat.2023.119385), Acta Mater. 261 (2023) 119385
 - Shuozhi Xu, Wu-Rong Jian, Irene J. Beyerlein, [Ideal simple shear strengths of two HfNbTaTi-based quinary refractory multi-principal element alloys](http://dx.doi.org/10.1063/5.0116898), APL Mater. 10 (2022) 111107
+- Kevin Chu, Edwin Antillon, Colin Stewart, Keith Knipling, Patrick Callahan, Sanne Wu, David Rowenhorst, David L. McDowell, [Investigation of chemical short range order strengthening in a model Fe–12Ni–18Cr (at.%) stainless steel alloy: A modeling and experimental study](https://doi.org/10.1016/j.actamat.2023.119385), Acta Mater. 261 (2023) 119385
 - Wu-Rong Jian, Zhuocheng Xie, Shuozhi Xu, Yanqing Su, Xiaohu Yao, Irene J. Beyerlein, [Effects of lattice distortion and chemical short-range order on the mechanisms of deformation in medium entropy alloy CoCrNi](http://dx.doi.org/10.1016/j.actamat.2020.08.044), Acta Mater. 199 (2020) 352--369
 
 ## LAMMPS
