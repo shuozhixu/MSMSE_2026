@@ -1,4 +1,4 @@
-# Chemical short-range order
+# Medium entropy alloys
 
 ## Foreword
 
