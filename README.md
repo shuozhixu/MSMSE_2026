@@ -83,7 +83,7 @@ The default cell size is 10, set in line 3 of `lmp_sgc.in`. Change it to another
 
 #### Effect of the first element
 
-In the VC-SGC simulations above, Ni is taken as the initial element. It will be interesting to test whether the chemical potential difference
+In the VC-SGC simulations above, Ni is taken as the initial element. It will be interesting to test whether the chemical potential differences would change if Co or Cr is selected as the initial element.
 
 #### Effect of chemical potential differences on WC parameters in VC-SGC ensemble
 
@@ -102,15 +102,13 @@ Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`,
 
 Another file we may need to modify is `lmp_vcsgc.in`. In line 68, the default cutoff distance for the coordination number calculation is 3 &#8491;. For pure metals, the cutoff distance can be any number between the first nearest neighbor (1NN) distance and the second nearest neighbor (2NN) distance. For alloys, however, the cutoff distance is better taken as the mean value between the 1NN distance and the 2NN distance. Let's denote this cutoff distance as _d_<sub>nn</sub>. At this point, we don't know what the 1NN and 2NN distances are for the CSRO structure. However, we could use those distances for the random structure because CSRO does not significantly affect the lattice parameter.
 
-It follows that we provide different sets of chemical energy differences calculated in the "Temperature effect" section to the `lmp_vcsgc.in` file to generate different CSRO structures and `cn.out` files. Note that opposite values should be used in the `lmp_vcsgc.in` file, following [a previous project](https://github.com/shuozhixu/Modelling_2024).
+It follows that we provide different sets of chemical energy differences calculated in the three preceding sections to the `lmp_vcsgc.in` file to generate different CSRO structures and `cn.out` files. Note that opposite values should be used in the `lmp_vcsgc.in` file, following [a previous project](https://github.com/shuozhixu/Modelling_2024).
 
 It is also interesting to see how different sets of chemical energy differences affect the acceptance rate in the MC simulation. For that, we can open the log file and find the first block of data. Then the acceptance rate can be calculated by summing up all `f_mc[1]` between step _N_<sub>1</sub> and step _N_<sub>2</sub> and divide it by the sum of all `f_mc[1]` and `f_mc[2]` between step _N_<sub>1</sub> and step _N_<sub>2</sub>, i.e.,
 
 $\sum$ f_mc[1] / $\sum$ (f_mc[1] + f_mc[2])
 
 where _N_<sub>1</sub> = 0 and _N_<sub>2</sub> = 3000, or _N_<sub>1</sub> = 1197000 and _N_<sub>2</sub> = 1200000.
-
-The hypothesis is that the closer the chemical energy differences are to the correct ones, the acceptance rate is higher, even though different chemical energy differences might yield the same (or very similar) CSRO.
 
 To calculate their WC parameters, build a new directory named `WCP` and move two files there: `cn.out` and `csro.sh`. The second file can be found in the `wc/` directory in this GitHub repository.
 
