@@ -17,7 +17,7 @@ The NPT method is more accurate, but it takes a long time for the energy to conv
 
 They found that the NPT method and the combined method yielded similar Warren-Cowley (WC) parameters.
 
-Using the same 21 MEAs that were studied in [a previous project](https://github.com/shuozhixu/CMS-EAM_2025), this project aims to answer the following six questions:
+Using the same 21 MEAs that were studied in [a previous project](https://github.com/shuozhixu/CMS-EAM_2025), this project aims to answer the following seven questions:
 
 - Are chemical potential differences unique for a specific MEA?
 - Does the chemical potential difference between the same two elements vary across different MEAs?
@@ -26,7 +26,8 @@ Using the same 21 MEAs that were studied in [a previous project](https://github.
 	- [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385) used the chemical potential differences obtained at 300 K
 	- [Xu et al.](http://dx.doi.org/10.1063/5.0116898) used the chemical potential differences obtained at 1500 K
 - Using Widom's theorem, is the chemical potential difference the same between a random structure and a CSRO structure?
-- Is the chemical potential difference calculated by the brute force method on the random structure the same as that by Widom's theorem?
+- For the random structure, is the chemical potential difference calculated by the brute force method close to that by Widom's theorem?
+- Can the answer to the preceding question be generalized to binaries, quaternaries, and quinaries?
 
 Among the 21 alloys, there is one face-centered cubic (FCC) alloy, one hexagonal close-packed (HCP) alloy, and 19 body-centered cubic (BCC) alloys. Two embedded-atom method (EAM) potentials are used. The first one is for CoCrNi, `CoCrNi.lammps.eam`, which is in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024). The second one is for all other alloys, `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`, which can be found in [a third GitHub repository](https://github.com/shuozhixu/CMS-EAM_2025).
 
@@ -189,9 +190,17 @@ Then, modify the file `lmp_vcsgc.in` in the `MoNbTa/csro/` directory in [another
 
 Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Nb` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. Again, when necessary, modify the batch file to include the correct input file name.
 
-## The fifth and sixth questions
+## The fifth question
 
-A numerical implemenation of the extended Widom's method is described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306), as the "Widom test particle method". Following the steps there to calculate the chemical potential difference, starting with either random or CSRO structure. Compare results with those obtained by the brute force method. We will use CoCrNi, MoNbTa, and HfTiZr as examples.
+A numerical implemenation of the extended Widom's method is described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306), as the "Widom test particle method". Following the steps there to calculate the chemical potential difference, starting with either random or CSRO structure. Here, we will consider CoCrNi, MoNbTa, and HfTiZr over a wide range of temperatures.
+
+## The sixth question
+
+We will consider two temperatures, 300 K and 1500 K, over all 21 MEAs. For each temperature, a 2D map will be developed to demonstrate how far the two values --- one based on the brute force method and another Widom's theorem --- are from each other.
+
+## The seventh question
+
+At 1500 K, we will consider the following alloys: NbTa, NbTaTiZr, and HfNbTaTiZr. The chemical potential differences for the last alloy are listed in Table S1 of [this paper](https://doi.org/10.1063/5.0116898).
 
 ## Reference
 
