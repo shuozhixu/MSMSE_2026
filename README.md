@@ -192,7 +192,7 @@ Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Nb` and `HfMoNbTaTiVWZr_
 
 ## The fifth question
 
-A numerical implemenation of the extended Widom's method is described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306), as the "Widom test particle method". Following the steps there to calculate the chemical potential difference, starting with either random or CSRO structure. Here, we will consider CoCrNi, MoNbTa, and HfTiZr over a wide range of temperatures.
+A numerical implemenation of the extended Widom's method is described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306), as the "Widom test particle method". Following the steps there to calculate the chemical potential difference, starting with either random or CSRO structure. Here, we will consider CoCrNi, MoNbTa, and HfTiZr over a wide range of temperatures from 300 K to 3000 K.
 
 ## The sixth question
 
