@@ -9,7 +9,7 @@ MoNbV
 MoNbW	
 MoTaTi	
 MoTaV	
-MoTaW	-0.8056	-1.26	0.344 0.329  0.327
+MoTaW
 MoVW	1.381	-1.867	0.34 0.327  0.333
 NbTaTi
 NbTaV
