@@ -1,8 +1,8 @@
-# Medium entropy alloys
+# Chemical short-range order and chemical potentials
 
 ## Foreword
 
-In the literature, there are mainly two ways to build the chemical short-range order (CSRO) structures in medium entropy alloys (MEAs):
+In the literature, there are mainly two ways to build the chemical short-range order (CSRO) structures in non-dilute random alloys:
 
 - In the first method, a hybrid molecular dynamics (MD) / Monte Carlo (MC) simulation in a variance constrained semi-grand canonical (VC-SGC) ensemble is conducted to yield the CSRO structure. This approach was proposed by [Sadigh and Erhart](https://doi.org/10.1103/PhysRevB.86.134204). The chemical potenetial differences among elements, which are needed in the VC-SGC simulation, were calculated in hybrid MD/MC simulations in semi-grand canonical (SGC) ensemble by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044) and [Xu et al.](http://dx.doi.org/10.1063/5.0116898), among others. Let's denote this method as the SGC method.
 - In the second method, a hybrid MD/MC simulation in NPT ensemble is conducted until the system energy converges. [Li et al.](https://doi.org/10.1038/s41524-020-0339-0) and [Zheng et al.](https://doi.org/10.1038/s41524-023-01046-z), among others, attempted one MC swap after each MD step, while [Antillon et al.](https://doi.org/10.1016/j.actamat.2020.02.041), [Huang et al.](https://doi.org/10.1016/j.matdes.2021.109560), and [Chen et al.](https://doi.org/10.1038/s41467-021-25264-5), among others, attempted multiple MC steps every multiple MD steps. Let's denote this method as the NPT method.
@@ -17,7 +17,7 @@ The NPT method is more accurate, but it takes a long time for the energy to conv
 
 They found that the NPT method and the combined method yielded similar Warren-Cowley (WC) parameters.
 
-Using the same 21 MEAs that were studied in [a previous project](https://github.com/shuozhixu/CMS-EAM_2025), this project aims to answer the following seven questions:
+Using the same 21 medium entropy alloys (MEAs) that were studied in [a previous project](https://github.com/shuozhixu/CMS-EAM_2025), this project aims to answer the following six questions:
 
 - Are chemical potential differences unique for a specific MEA?
 - Does the chemical potential difference between the same two elements vary across different MEAs?
@@ -25,11 +25,16 @@ Using the same 21 MEAs that were studied in [a previous project](https://github.
 - If we were to generate the CSRO structure at 300 K in VC-SGC ensemble, which chemical potential differences should we use? For example, should we use the chemical potential differences obtained at 300 K or 1500 K in SGC ensemble?
 	- [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385) used the chemical potential differences obtained at 300 K
 	- [Xu et al.](http://dx.doi.org/10.1063/5.0116898) used the chemical potential differences obtained at 1500 K
-- Using Widom's theorem, is the chemical potential difference the same between a random structure and a CSRO structure?
-- For the random structure, is the chemical potential difference calculated by the brute force method close to that by Widom's theorem?
-- Can the answer to the preceding question be generalized to binaries, quaternaries, and quinaries?
+- Using Widom's method, is the chemical potential difference the same between a random structure and a CSRO structure? If not, which one is closer to that calculated by the brute force method?
+- For the random structure, how close is the chemical potential difference calculated by the brute force method to that by Widom's method?
 
 Among the 21 alloys, there is one face-centered cubic (FCC) alloy, one hexagonal close-packed (HCP) alloy, and 19 body-centered cubic (BCC) alloys. Two embedded-atom method (EAM) potentials are used. The first one is for CoCrNi, `CoCrNi.lammps.eam`, which is in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024). The second one is for all other alloys, `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`, which can be found in [a third GitHub repository](https://github.com/shuozhixu/CMS-EAM_2025).
+
+We are also interested in the following question:
+
+- Can the answer to the 6th question be generalized to binaries, quaternaries, and quinaries?
+
+for which we will study NbTa, NbTaTiZr, and HfNbTaTiZr.
 
 Please read the following journal articles to understand the CSRO generation methods.
 
@@ -62,7 +67,7 @@ We will use NbTaTi and TaVW as examples. This is done in [another project](https
 
 ## The second question
 
-Th answer is yes, see the chemical potential differences for 20 MEAs that use the same EAM potenial in the file `mu-1500K.txt` in this GitHub repository. They were calculated at 1500 K using a cell size of 10, using the code in [another GitHub repository](https://github.com/BlacklightCraft/nem-explorer). We need to obtain another set of chemical potential differences for those 20 MEAs at 300 K using a cell size of 10.
+Th answer is yes, see the chemical potential differences for 20 MEAs (all 21 MEAs except CoCrNi) in the file `mu-1500K.txt` in this GitHub repository. They were calculated at 1500 K using a cell size of 10, using the code in [another GitHub repository](https://github.com/BlacklightCraft/nem-explorer). We need to obtain another set of chemical potential differences for these 20 MEAs at 300 K using a cell size of 10.
 
 ## The third question
 
@@ -192,11 +197,13 @@ Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Nb` and `HfMoNbTaTiVWZr_
 
 ## The fifth question
 
-A numerical implemenation of the extended Widom's method is described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306), as the "Widom test particle method". Following the steps there to calculate the chemical potential difference, starting with either random or CSRO structure. Here, we will consider CoCrNi, MoNbTa, and HfTiZr over a wide range of temperatures from 300 K to 3000 K.
+A numerical implemenation of the extended Widom's method is described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306), as the "Widom test particle method". Here, we have implemented the method in two files, both of which can be found in the `widom/` directory in this GitHub repository. First, run a LAMMPS simulation using `lmp_widom.in`, a data file, and an interatomic potential file. Note that the the order of the three elements in line 28 of the input file should match that in the data file. Once the simulation is finished, run the python script `post_widom.py`. The elements A, B, and C, respectively, correspond to the three elements in line 28 of the LAMMPS input file. For example, `AB` refers to the chemical potential difference of element A with respect to element B.
+
+To answer this question, the data file can be for either random or CSRO structure. Here, we will consider CoCrNi, MoNbTa, and HfTiZr over a wide range of temperatures from 300 K to 3000 K.
 
 ## The sixth question
 
-We will consider two temperatures, 300 K and 1500 K, over all 21 MEAs. For each temperature, a 2D map will be developed to demonstrate how far the two values --- one based on the brute force method and another Widom's theorem --- are from each other.
+We will consider two temperatures, 300 K and 1500 K, over all 21 MEAs. For each temperature, a 2D map will be developed to demonstrate how far the two values --- one based on the brute force method and another Widom's method --- are from each other.
 
 ## The seventh question
 
