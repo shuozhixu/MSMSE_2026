@@ -1,4 +1,4 @@
-# Chemical short-range order and chemical potentials
+# Chemical short-range order and chemical potential difference
 
 ## Foreword
 
@@ -197,7 +197,15 @@ Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Nb` and `HfMoNbTaTiVWZr_
 
 ## The fifth question
 
-A numerical implemenation of the extended Widom's method is described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306), as the "Widom test particle method". Here, we have implemented the method in two files, both of which can be found in the `widom/` directory in this GitHub repository. First, run a LAMMPS simulation using `lmp_widom.in`, a data file, and an interatomic potential file. Note that the the order of the three elements in line 28 of the input file should match that in the data file. Once the simulation is finished, run the python script `post_widom.py`. The elements A, B, and C, respectively, correspond to the three elements in line 28 of the LAMMPS input file. For example, `AB` refers to the chemical potential difference of element A with respect to element B.
+A numerical implemenation of the extended Widom's method is described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306), as the "Widom test particle method". Here, we have implemented the method in two files, both of which can be found in the `widom/` directory in this GitHub repository.
+
+First, run a LAMMPS simulation using
+
+- an interatomic potential file, e.g., `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`
+- a data file. One such file, for MoNbTa, may be generated using the atomsk script `atomsk_MoNbTa.sh` from [another GitHub repository](https://github.com/shuozhixu/Modelling_2024/tree/main/MoNbTa/random)
+- `lmp_widom.in`. Note that the the order of the three elements in line 28 of should match that in the data file.
+
+Once the simulation is finished, run the python script `post_widom.py`. The elements A, B, and C, respectively, correspond to the three elements in line 28 of `lmp_widom.in`. For example, `AB` refers to the chemical potential difference of element A with respect to element B.
 
 To answer this question, the data file can be for either random or CSRO structure. Here, we will consider CoCrNi, MoNbTa, and HfTiZr over a wide range of temperatures from 300 K to 3000 K.
 
