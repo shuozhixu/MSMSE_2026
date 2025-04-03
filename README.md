@@ -211,7 +211,7 @@ To answer this question, the data file can be for either random or CSRO structur
 
 ## The sixth question
 
-We will consider two temperatures, 300 K and 1500 K, over all 21 MEAs. For each temperature, a 2D map will be developed to demonstrate how far the two values --- one based on the brute force method and another Widom's method --- are from each other.
+At 1500 K, we will consider all 21 MEAs. A 2D map will be developed to demonstrate how far the two values --- one based on the brute force method and another Widom's method --- are from each other.
 
 ## The seventh question
 
