@@ -67,7 +67,7 @@ We will use NbTaTi and TaVW as examples. This is done in [another project](https
 
 ## The second question
 
-Th answer is yes, see the chemical potential differences for 20 MEAs (all 21 MEAs except CoCrNi) in the file `mu-1500K.txt` in this GitHub repository. They were calculated at 1500 K using a cell size of 10, using the code in [another GitHub repository](https://github.com/BlacklightCraft/nem-explorer). We need to obtain another set of chemical potential differences for these 20 MEAs at 300 K using a cell size of 10.
+Th answer is yes, see the chemical potential differences for 20 MEAs (all 21 MEAs except CoCrNi) in the file `mu-1500K.txt` in this GitHub repository. They were calculated at 1500 K using a cell size of 10, using the code in [another GitHub repository](https://github.com/BlacklightCraft/nem-explorer).
 
 ## The third question
 
