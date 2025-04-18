@@ -124,7 +124,7 @@ Once all is good, run
 
 	sh csro.sh
 	
-Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 7th numbers in that file are &alpha;\_AA, &alpha;\_AB, &alpha;\_AC, &alpha;\_BB, &alpha;\_BC, and &alpha;\_CC, respectively. These are WC parameters. Since the MEA is CoCrNi, A, B, and C are Ni, Co, and Cr, respectively. Note that the WC parameters are calculated within the 1NN shell, which effectively equals the sphere within the 1NN distance. If we were to account for the 2NN (or higher) WC parameters, a shell, instead of a sphere, should be used.
+Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 13th numbers in that file are &alpha;\_AA, &alpha;\_AB, &alpha;\_AC, &alpha;\_BA, &alpha;\_BB, &alpha;\_BC, &alpha;\_CA, &alpha;\_CB, and &alpha;\_CC, respectively. These are WC parameters. Since the MEA is CoCrNi, A, B, and C are Ni, Co, and Cr, respectively. Note that the WC parameters are calculated within the 1NN shell, which effectively equals the sphere within the 1NN distance. If we were to account for the 2NN (or higher) WC parameters, a shell, instead of a sphere, should be used.
 
 ### BCC MoNbTa
 
@@ -197,15 +197,15 @@ Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Nb` and `HfMoNbTaTiVWZr_
 
 ## The fifth question
 
-A numerical implemenation of the extended Widom's method is described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306), as the "Widom test particle method". Here, we have implemented the method in two files, both of which can be found in the `widom/` directory in this GitHub repository.
+A numerical implemenation of the extended Widom's method is described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306), as the "Widom test particle method". Here, we have implemented the method in two files, both of which can be found in the `widom-solid/` directory in this GitHub repository.
 
 First, run a LAMMPS simulation using
 
 - an interatomic potential file, e.g., `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`
 - a data file. One such file, for MoNbTa, may be generated using the atomsk script `atomsk_MoNbTa.sh` from [another GitHub repository](https://github.com/shuozhixu/Modelling_2024/tree/main/MoNbTa/random)
-- `lmp_widom.in`. Note that the the order of the three elements in line 28 of should match that in the data file.
+- `lmp_widom_solid.in`. Note that the the order of the three elements in line 28 of should match that in the data file.
 
-Once the simulation is finished, run the python script `post_widom.py`. The elements A, B, and C, respectively, correspond to the three elements in line 28 of `lmp_widom.in`. For example, `AB` refers to the chemical potential difference of element A with respect to element B.
+Once the simulation is finished, run the python script `post_widom_solid.py`. The elements A, B, and C, respectively, correspond to the three elements in line 28 of `lmp_widom_solid.in`. For example, `AB` refers to the chemical potential difference of element A with respect to element B.
 
 To answer this question, the data file can be for either random or CSRO structure. Here, we will consider CoCrNi, MoNbTa, and HfTiZr over a wide range of temperatures from 300 K to 3000 K.
 
