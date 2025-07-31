@@ -1,4 +1,4 @@
-# Chemical short-range order and chemical potential difference
+# Chemical short-range order
 
 ## Foreword
 
@@ -17,24 +17,15 @@ The NPT method is more accurate, but it takes a long time for the energy to conv
 
 They found that the NPT method and the combined method yielded similar Warren-Cowley (WC) parameters.
 
-Using the same 21 medium entropy alloys (MEAs) that were studied in [a previous project](https://github.com/shuozhixu/CMS-EAM_2025), this project aims to answer the following six questions:
+Using 12 medium entropy alloys (MEAs) that were studied in [a previous project](https://github.com/shuozhixu/CMS-EAM_2025), this project aims to answer the following three questions:
 
-- Are chemical potential differences unique for a specific MEA?
 - Does the chemical potential difference between the same two elements vary across different MEAs?
 - How does the selected temperature, the cell size, and/or the first element in SGC ensemble affect the chemical potential differences?
 - If we were to generate the CSRO structure at 300 K in VC-SGC ensemble, which chemical potential differences should we use? For example, should we use the chemical potential differences obtained at 300 K or 1500 K in SGC ensemble?
 	- [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385) used the chemical potential differences obtained at 300 K
 	- [Xu et al.](http://dx.doi.org/10.1063/5.0116898) used the chemical potential differences obtained at 1500 K
-- Using Widom's method, is the chemical potential difference the same between a random structure and a CSRO structure? If not, which one is closer to that calculated by the brute force method?
-- For the random structure, how close is the chemical potential difference calculated by the brute force method to that by Widom's method?
 
-Among the 21 alloys, there is one face-centered cubic (FCC) alloy, one hexagonal close-packed (HCP) alloy, and 19 body-centered cubic (BCC) alloys. Two embedded-atom method (EAM) potentials are used. The first one is for CoCrNi, `CoCrNi.lammps.eam`, which is in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024). The second one is for all other alloys, `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`, which can be found in [a third GitHub repository](https://github.com/shuozhixu/CMS-EAM_2025).
-
-We are also interested in the following question:
-
-- Can the answer to the 6th question be generalized to binaries, quaternaries, and quinaries?
-
-for which we will study NbTa, NbTaTiZr, and HfNbTaTiZr.
+Among the 12 alloys, there is one face-centered cubic (FCC) alloy, one hexagonal close-packed (HCP) alloy, and ten body-centered cubic (BCC) alloys. Two embedded-atom method (EAM) potentials are used. The first one is for CoCrNi, `CoCrNi.lammps.eam`, which is in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024). The second one is for all other alloys, `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`, which can be found in [a third GitHub repository](https://github.com/shuozhixu/CMS-EAM_2025).
 
 Please read the following journal articles to understand the CSRO generation methods.
 
@@ -63,13 +54,9 @@ Jobs on OSCER can be submitted using sbatch files from [LAMMPSatOU](https://gith
 
 ## The first question
 
-We will use NbTaTi and TaVW as examples. This is done in [another project](https://github.com/tannercabaniss/Comp_Mat_Sci_Proj_Help). If the answer is no, do they lead to CSRO structures with different WC parameters?
+Th answer is yes, see the chemical potential differences for the 12 MEAs in the file `mu-1500K.txt` in this GitHub repository. They were calculated at 1500 K using a cell size of 10, using the code in [another GitHub repository](https://github.com/BlacklightCraft/nem-explorer).
 
 ## The second question
-
-Th answer is yes, see the chemical potential differences for 20 MEAs (all 21 MEAs except CoCrNi) in the file `mu-1500K.txt` in this GitHub repository. They were calculated at 1500 K using a cell size of 10, using the code in [another GitHub repository](https://github.com/BlacklightCraft/nem-explorer).
-
-## The third question
 
 We will use CoCrNi, MoNbTa, and HfTiZr as examples.
 
@@ -157,7 +144,7 @@ Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `d
 
 Then we determine the effect of chemical potential differences on WC parameters. Again, use the opposite values.
 
-## The fourth question
+## The third question
 
 We will compare the WC parameters obtained through chemical potential differences calculated at different temperatures with the WC parameters obtained through [the NPT method](https://github.com/shuozhixu/CMS-EAM_2025).
 
@@ -167,7 +154,7 @@ For CoCrNi, MoNbTa, and HfTiZr, we will test different chemical potential differ
 
 Here, we build the CSRO structures using the SGC method for all 18 BCC MEAs.
 
-Take NbTiV as an example. First, modify the file `atomsk_Mo.sh` in the `MoNbTa/csro/` directory in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
+Take NbTiZr as an example. First, modify the file `atomsk_Mo.sh` in the `MoNbTa/csro/` directory in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
 
 - Replace `Mo` with the first element in the MEA, i.e., `Nb`
 
@@ -180,7 +167,7 @@ After we run the modified atomsk script, we will find a new file `data.Nb`. Make
 		
 		1   92.9063   # Nb
 		2   47.867    # Ti
-		3   50.942    # V
+		3   91.224    # Zr
 		
 		Atoms # atomic
 
@@ -188,34 +175,12 @@ Refer to [this page](https://en.wikipedia.org/wiki/List_of_chemical_elements) fo
 
 Then, modify the file `lmp_vcsgc.in` in the `MoNbTa/csro/` directory in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
 
-- Replace all `Mo`, `Nb`, and `Ta` with `Nb`, `Ti`, and `V`, respectively; the replacement should be case-sensitive, e.g., don’t replace `mo` in the word `thermo` with another element
+- Replace all `Mo`, `Nb`, and `Ta` with `Nb`, `Ti`, and `Zr`, respectively; the replacement should be case-sensitive, e.g., don’t replace `mo` in the word `thermo` with another element
 - Change line 29 to
-	`pair_coeff * * HfMoNbTaTiVWZr_Mubassira2025.eam.alloy Nb Ti V`
+	`pair_coeff * * HfMoNbTaTiVWZr_Mubassira2025.eam.alloy Nb Ti Zr`
 - Change the two chemical potential differences in lines 10 and 11 to the opposite of the values identified earlier
 
 Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Nb` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. Again, when necessary, modify the batch file to include the correct input file name.
-
-## The fifth question
-
-A numerical implemenation of the extended Widom's method is described in details in Appendix A of [Antillon and Ghazisaeidi](https://doi.org/10.1103/PhysRevE.101.063306), as the "Widom test particle method". Here, we have implemented the method in two files, both of which can be found in the `widom-solid/` directory in this GitHub repository.
-
-First, run a LAMMPS simulation using
-
-- an interatomic potential file, e.g., `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`
-- a data file. One such file, for MoNbTa, may be generated using the atomsk script `atomsk_MoNbTa.sh` from [another GitHub repository](https://github.com/shuozhixu/Modelling_2024/tree/main/MoNbTa/random)
-- `lmp_widom_solid.in`. Note that the the order of the three elements in line 28 of should match that in the data file.
-
-Once the simulation is finished, run the python script `post_widom_solid.py`. The elements A, B, and C, respectively, correspond to the three elements in line 28 of `lmp_widom_solid.in`. For example, `AB` refers to the chemical potential difference of element A with respect to element B.
-
-To answer this question, the data file can be for either random or CSRO structure. Here, we will consider CoCrNi, MoNbTa, and HfTiZr over a wide range of temperatures from 300 K to 3000 K.
-
-## The sixth question
-
-At 1500 K, we will consider all 21 MEAs. A 2D map will be developed to demonstrate how far the two values --- one based on the brute force method and another Widom's method --- are from each other.
-
-## The seventh question
-
-At 1500 K, we will consider the following alloys: NbTa, NbTaTiZr, and HfNbTaTiZr. The chemical potential differences for the last alloy are listed in Table S1 of [this paper](https://doi.org/10.1063/5.0116898).
 
 ## Reference
 
