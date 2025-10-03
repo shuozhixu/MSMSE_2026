@@ -64,15 +64,15 @@ We will use CoCrNi, MoNbTa, and HfTiZr as examples.
 
 Run hybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory in this GitHub repository.
 
-Then determine the two chemical energy differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar CoCrNi.
+Then determine the two chemical potential differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar CoCrNi.
 
 #### Effect of temperature on chemical potential differences in SGC ensemble
 
-The default temperature is 1500 K, set in line 2 of `lmp_sgc.in`. Change it to another temperature and recalibrate the two chemical energy differences. How do they change with the temperature? Should the temperature be sufficiently high for the two chemical energy differences to converge? If yes, how high should the temperature be? For example, half the melting point?
+The default temperature is 1500 K, set in line 2 of `lmp_sgc.in`. Change it to another temperature and recalibrate the two chemical potential differences. How do they change with the temperature? Should the temperature be sufficiently high for the two chemical potential differences to converge? If yes, how high should the temperature be? For example, half the melting point?
 
 #### Effect of cell size on chemical potential differences in SGC ensemble
 
-The default cell size is 10, set in line 3 of `lmp_sgc.in`. Change it to another size and recalibrate the two chemical energy differences. How do they change with the size?
+The default cell size is 10, set in line 3 of `lmp_sgc.in`. Change it to another size and recalibrate the two chemical potential differences. How do they change with the size?
 
 #### Effect of the first element
 
@@ -95,9 +95,9 @@ Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`,
 
 Another file we may need to modify is `lmp_vcsgc.in`. In line 68, the default cutoff distance for the coordination number calculation is 3 &#8491;. For pure metals, the cutoff distance can be any number between the first nearest neighbor (1NN) distance and the second nearest neighbor (2NN) distance. For alloys, however, the cutoff distance is better taken as the mean value between the 1NN distance and the 2NN distance. Let's denote this cutoff distance as _d_<sub>nn</sub>. At this point, we don't know what the 1NN and 2NN distances are for the CSRO structure. However, we could use those distances for the random structure because CSRO does not significantly affect the lattice parameter.
 
-It follows that we provide different sets of chemical energy differences calculated in the three preceding sections to the `lmp_vcsgc.in` file to generate different CSRO structures and `cn.out` files. Note that opposite values should be used in the `lmp_vcsgc.in` file, following [a previous project](https://github.com/shuozhixu/Modelling_2024).
+It follows that we provide different sets of chemical potential differences calculated in the three preceding sections to the `lmp_vcsgc.in` file to generate different CSRO structures and `cn.out` files. Note that opposite values should be used in the `lmp_vcsgc.in` file, following [a previous project](https://github.com/shuozhixu/Modelling_2024).
 
-It is also interesting to see how different sets of chemical energy differences affect the acceptance rate in the MC simulation. For that, we can open the log file and find the first block of data. Then the acceptance rate can be calculated by summing up all `f_mc[1]` between step _N_<sub>1</sub> and step _N_<sub>2</sub> and divide it by the sum of all `f_mc[1]` and `f_mc[2]` between step _N_<sub>1</sub> and step _N_<sub>2</sub>, i.e.,
+It is also interesting to see how different sets of chemical potential differences affect the acceptance rate in the MC simulation. For that, we can open the log file and find the first block of data. Then the acceptance rate can be calculated by summing up all `f_mc[1]` between step _N_<sub>1</sub> and step _N_<sub>2</sub> and divide it by the sum of all `f_mc[1]` and `f_mc[2]` between step _N_<sub>1</sub> and step _N_<sub>2</sub>, i.e.,
 
 $\sum$ f_mc[1] / $\sum$ (f_mc[1] + f_mc[2])
 
@@ -117,7 +117,7 @@ Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 
 
 First, run hybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
 
-Then determine the two chemical energy differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MoNbTa, as a function of temperature, cell size, or first element.
+Then determine the two chemical potential differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MoNbTa, as a function of temperature, cell size, or first element.
 
 Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Mo`, and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024). For the second file, it can be generated and modified following [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
 
@@ -127,7 +127,7 @@ Then we determine the effect of chemical potential differences on WC parameters.
 
 First, run bybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the directory `HfTiZr/csro/` in this GitHub repository.
 
-Then determine the two chemical energy differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar HfTiZr, as a function of temperature, cell size, or first element.
+Then determine the two chemical potential differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar HfTiZr, as a function of temperature, cell size, or first element.
 
 Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Hf`, and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the `HfTiZr/csro/` directory in this GitHub repository. For the second file, we first run `atomsk_Hf.sh` in the `HfTiZr/pure_metals/` directory in [another GitHub repository](https://github.com/shuozhixu/CMS-EAM_2025) to generate a new file `data.Hf`. Then we modify the file `data.Hf`:
 
@@ -148,7 +148,9 @@ Then we determine the effect of chemical potential differences on WC parameters.
 
 We will compare the WC parameters obtained through chemical potential differences calculated at different temperatures with the WC parameters obtained through [the NPT method](https://github.com/shuozhixu/CMS-EAM_2025).
 
-For CoCrNi, MoNbTa, and HfTiZr, we will test different chemical potential differences calculated at many temperatures. For each of the other 18 BCC alloys, we will test chemical potential differences calculated at 300 K and 1500 K, respectively.
+For CoCrNi, MoNbTa, and HfTiZr, we will test different chemical potential differences calculated at many temperatures.
+
+<!--For each of the other 18 BCC alloys, we will test chemical potential differences calculated at 300 K and 1500 K, respectively.
 
 ### Build the CSRO structure
 
@@ -180,7 +182,7 @@ Then, modify the file `lmp_vcsgc.in` in the `MoNbTa/csro/` directory in [another
 	`pair_coeff * * HfMoNbTaTiVWZr_Mubassira2025.eam.alloy Nb Ti Zr`
 - Change the two chemical potential differences in lines 10 and 11 to the opposite of the values identified earlier
 
-Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Nb` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. Again, when necessary, modify the batch file to include the correct input file name.
+Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Nb` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. Again, when necessary, modify the batch file to include the correct input file name.-->
 
 ## Reference
 

@@ -1,4 +1,4 @@
-	mu1	mu2	three concentrations
+ 	mu1	mu2	three concentrations
 CoCrNi	
 HfTiZr
 HfNbTi	-1.014	1.661	0.328 0.348  0.324
