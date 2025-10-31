@@ -189,7 +189,7 @@ Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Nb` and `HfMoNbTaTiVWZr_
 
 ## The third question
 
-Because the temperature effect is the strongest, we will focus on the temperature effect. To answer the third question, we will look into nine more BCC MEAs, all of which were studied in [a previous project](https://github.com/shuozhixu/CMS-EAM_2025).
+Because the temperature effect is the strongest, we will focus on the temperature effect. To answer the third question, we will look into nine more BCC MEAs, all of which were studied in [a previous project](https://github.com/shuozhixu/CMS-EAM_2025) using the NPT method.
 
 The CPDs for all 12 MEAs calculated at 1500 K using a cell size of 10 are presented in the file `mu-1500K.txt` in this GitHub repository. Here, we calculate the same CPDs, but at 300 K. Then we can compare the two sets of CPDs and their effects on the WC parameters and acceptance rates.
 
