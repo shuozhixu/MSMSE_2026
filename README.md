@@ -4,28 +4,29 @@
 
 In the literature, there are mainly two ways to build the chemical short-range order (CSRO) structures in non-dilute random alloys:
 
-- In the first method, a hybrid molecular dynamics (MD) / Monte Carlo (MC) simulation in a variance constrained semi-grand canonical (VC-SGC) ensemble is conducted to yield the CSRO structure. This approach was proposed by [Sadigh and Erhart](https://doi.org/10.1103/PhysRevB.86.134204). The chemical potenetial differences among elements, which are needed in the VC-SGC simulation, were calculated in hybrid MD/MC simulations in semi-grand canonical (SGC) ensemble by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044) and [Xu et al.](http://dx.doi.org/10.1063/5.0116898), among others. Let's denote this method as the SGC method.
+- In the first method, a hybrid molecular dynamics (MD) / Monte Carlo (MC) simulation in a variance constrained semi-grand canonical (VC-SGC) ensemble is conducted to yield the CSRO structure. This approach was proposed by [Sadigh and Erhart](https://doi.org/10.1103/PhysRevB.86.134204). The chemical potenetial differences (CPDs) among elements, which are needed in the VC-SGC simulation, were calculated in hybrid MD/MC simulations in semi-grand canonical (SGC) ensemble by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044) and [Xu et al.](http://dx.doi.org/10.1063/5.0116898), among others. Let's denote this method as the SGC method.
 - In the second method, a hybrid MD/MC simulation in NPT ensemble is conducted until the system energy converges. [Li et al.](https://doi.org/10.1038/s41524-020-0339-0) and [Zheng et al.](https://doi.org/10.1038/s41524-023-01046-z), among others, attempted one MC swap after each MD step, while [Antillon et al.](https://doi.org/10.1016/j.actamat.2020.02.041), [Huang et al.](https://doi.org/10.1016/j.matdes.2021.109560), and [Chen et al.](https://doi.org/10.1038/s41467-021-25264-5), among others, attempted multiple MC steps every multiple MD steps. Let's denote this method as the NPT method.
 
-The NPT method is more accurate, but it takes a long time for the energy to converge. The SGC method is much faster, but identifying the chemical potential differences can be tricky and costly. One way to identify the chemical potential differences is through brute force, e.g., see [Utt et al.](https://doi.org/10.1016/j.actamat.2019.12.031) and [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044)
+The NPT method is more accurate, but it takes a long time for the energy to converge. The SGC method is much faster, but identifying the CPDs can be tricky and costly. One way to identify the CPDs is through brute force, e.g., see [Utt et al.](https://doi.org/10.1016/j.actamat.2019.12.031) and [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044)
 
 [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385) combined the two methods, following three steps:
 
 - The NPT method was first employed to generate a structure with some CSRO
-- The extended Widom's potential distribution method, developed by [Sindzingre et al.](https://doi.org/10.1016/0009-2614(87)87294-9) based on [Widom's original method](https://doi.org/10.1021/j100395a005), was then applied to calculate the chemical potential differences of the CSRO structure
-- The chemical potential differences are then adopted in VC-SGC simulations to obtain the final CSRO structure.
+- The extended Widom's potential distribution method, developed by [Sindzingre et al.](https://doi.org/10.1016/0009-2614(87)87294-9) based on [Widom's original method](https://doi.org/10.1021/j100395a005), was then applied to calculate the CPDs of the CSRO structure
+- The CPDs are then adopted in VC-SGC simulations to obtain the final CSRO structure.
 
 They found that the NPT method and the combined method yielded similar Warren-Cowley (WC) parameters.
 
-Using 12 medium entropy alloys (MEAs) that were studied in [a previous project](https://github.com/shuozhixu/CMS-EAM_2025), this project aims to answer the following three questions:
+This project aims to answer the following three questions:
 
-- Does the chemical potential difference between the same two elements vary across different MEAs?
-- How does the selected temperature, the cell size, and/or the first element in SGC ensemble affect the chemical potential differences?
-- If we were to generate the CSRO structure at 300 K in VC-SGC ensemble, which chemical potential differences should we use? For example, should we use the chemical potential differences obtained at 300 K or 1500 K in SGC ensemble?
-	- [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385) used the chemical potential differences obtained at 300 K
-	- [Xu et al.](http://dx.doi.org/10.1063/5.0116898) used the chemical potential differences obtained at 1500 K
+- How do parameters, including the temperature, cell size, and choice of the first element, affect the CPDs?
+- If the parameters affect CPDs strongly, does it matter which CPDs are used in subsequent VC-SGC ensemble to generate the CSRO structures?
+	- For example, to generate CSRO structures at 300 K, should we use the CPDs obtained at 300 K or 1500 K?
+		- [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385) used the CPDs obtained at 300 K
+		- [Xu et al.](http://dx.doi.org/10.1063/5.0116898) used the CPDs obtained at 1500 K
+- Are our answers to the first two questions applicable to other alloys?
 
-Among the 12 alloys, there is one face-centered cubic (FCC) alloy, one hexagonal close-packed (HCP) alloy, and ten body-centered cubic (BCC) alloys. Two embedded-atom method (EAM) potentials are used. The first one is for CoCrNi, `CoCrNi.lammps.eam`, which is in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024). The second one is for all other alloys, `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`, which can be found in [a third GitHub repository](https://github.com/shuozhixu/CMS-EAM_2025).
+This project will focus on three alloys, face-centered cubic (FCC) CoCrNi,  body-centered cubic (BCC) MoNbTa, and hexagonal close-packed (HCP) HfTiZr. Two embedded-atom method (EAM) potentials are used. The first one is for CoCrNi, `CoCrNi.lammps.eam`, which is in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024). The second one is for all other alloys, `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`, which can be found in [a third GitHub repository](https://github.com/shuozhixu/CMS-EAM_2025).
 
 Please read the following journal articles to understand the CSRO generation methods.
 
@@ -54,31 +55,47 @@ Jobs on OSCER can be submitted using sbatch files from [LAMMPSatOU](https://gith
 
 ## The first question
 
-Th answer is yes, see the chemical potential differences for the 12 MEAs in the file `mu-1500K.txt` in this GitHub repository. They were calculated at 1500 K using a cell size of 10, using the code in [another GitHub repository](https://github.com/BlacklightCraft/nem-explorer).
-
-## The second question
-
-We will use CoCrNi, MoNbTa, and HfTiZr as examples.
+We will focus on CoCrNi, MoNbTa, and HfTiZr.
 
 ### FCC CoCrNi
 
 Run hybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory in this GitHub repository.
 
-Then determine the two chemical potential differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar CoCrNi.
+Then determine the two CPDs we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar CoCrNi.
 
-#### Effect of temperature on chemical potential differences in SGC ensemble
+#### Effect of the temperature
 
-The default temperature is 1500 K, set in line 2 of `lmp_sgc.in`. Change it to another temperature and recalibrate the two chemical potential differences. How do they change with the temperature? Should the temperature be sufficiently high for the two chemical potential differences to converge? If yes, how high should the temperature be? For example, half the melting point?
+The default temperature is 1500 K, set in line 2 of `lmp_sgc.in`. Change it to another temperature and recalibrate the two CPDs. How do they change with the temperature? Should the temperature be sufficiently high for the two CPDs to converge? If yes, how high should the temperature be? For example, half the melting point?
 
-#### Effect of cell size on chemical potential differences in SGC ensemble
+#### Effect of the cell size
 
-The default cell size is 10, set in line 3 of `lmp_sgc.in`. Change it to another size and recalibrate the two chemical potential differences. How do they change with the size?
+The default cell size is 10, set in line 3 of `lmp_sgc.in`. Change it to another size and recalibrate the two CPDs. How do they change with the size?
 
 #### Effect of the first element
 
-In the VC-SGC simulations above, Ni is taken as the initial element. It will be interesting to test whether the chemical potential differences would change if Co or Cr is selected as the initial element.
+In the VC-SGC simulations above, Ni is taken as the initial element. It will be interesting to test whether the CPDs would change if Co or Cr is selected as the initial element.
 
-#### Effect of chemical potential differences on WC parameters in VC-SGC ensemble
+### BCC MoNbTa
+
+First, run hybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
+
+Then determine the two CPDs we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MoNbTa, as a function of temperature, cell size, or first element.
+
+### HCP HfTiZr
+
+First, run bybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the directory `HfTiZr/csro/` in this GitHub repository.
+
+Then determine the two CPDs we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar HfTiZr, as a function of temperature, cell size, or first element.
+
+<!--## The second question
+
+Th answer is yes, see the CPDs for the 12 MEAs (including CoCrNi, MoNbTa, and HfTiZr) in the file `mu-1500K.txt` in this GitHub repository. They were calculated at 1500 K using a cell size of 10, using the code in [another GitHub repository](https://github.com/BlacklightCraft/nem-explorer). This result highlights the need to calculate the CPDs for each alloy.-->
+
+## The second question
+
+We will compare the SGC method-based WC parameters with those obtained through [the NPT method](https://github.com/shuozhixu/CMS-EAM_2025).
+
+### FCC CoCrNi
 
 Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`, and `CoCrNi.lammps.eam`. The first file can be found in the `CoCrNi/csro/` directory in this GitHub repository. For the second file, we first run `atomsk_Ni.sh` in the `CoCrNi/pure_metals/` directory in [another GitHub repository](https://github.com/shuozhixu/CMS-EAM_2025) to generate a new file `data.Ni`. Then we modify the file `data.Ni`:
 
@@ -95,9 +112,9 @@ Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Co`,
 
 Another file we may need to modify is `lmp_vcsgc.in`. In line 68, the default cutoff distance for the coordination number calculation is 3 &#8491;. For pure metals, the cutoff distance can be any number between the first nearest neighbor (1NN) distance and the second nearest neighbor (2NN) distance. For alloys, however, the cutoff distance is better taken as the mean value between the 1NN distance and the 2NN distance. Let's denote this cutoff distance as _d_<sub>nn</sub>. At this point, we don't know what the 1NN and 2NN distances are for the CSRO structure. However, we could use those distances for the random structure because CSRO does not significantly affect the lattice parameter.
 
-It follows that we provide different sets of chemical potential differences calculated in the three preceding sections to the `lmp_vcsgc.in` file to generate different CSRO structures and `cn.out` files. Note that opposite values should be used in the `lmp_vcsgc.in` file, following [a previous project](https://github.com/shuozhixu/Modelling_2024).
+It follows that we provide different sets of CPDs calculated in the three preceding sections to the `lmp_vcsgc.in` file to generate different CSRO structures and `cn.out` files. Note that opposite values should be used in the `lmp_vcsgc.in` file, following [a previous project](https://github.com/shuozhixu/Modelling_2024).
 
-It is also interesting to see how different sets of chemical potential differences affect the acceptance rate in the MC simulation. For that, we can open the log file and find the first block of data. Then the acceptance rate can be calculated by summing up all `f_mc[1]` between step _N_<sub>1</sub> and step _N_<sub>2</sub> and divide it by the sum of all `f_mc[1]` and `f_mc[2]` between step _N_<sub>1</sub> and step _N_<sub>2</sub>, i.e.,
+It is also interesting to see how different sets of CPDs affect the acceptance rate in the MC simulation. For that, we can open the log file and find the first block of data. Then the acceptance rate can be calculated by summing up all `f_mc[1]` between step _N_<sub>1</sub> and step _N_<sub>2</sub> and divide it by the sum of all `f_mc[1]` and `f_mc[2]` between step _N_<sub>1</sub> and step _N_<sub>2</sub>, i.e.,
 
 $\sum$ f_mc[1] / $\sum$ (f_mc[1] + f_mc[2])
 
@@ -115,21 +132,13 @@ Then we will find a file named `csro.a1.dat`, which is what we need. The 2nd to 
 
 ### BCC MoNbTa
 
-First, run hybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
+Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Mo`, and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024). For the second file, it can be generated and modified following [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
 
-Then determine the two chemical potential differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar MoNbTa, as a function of temperature, cell size, or first element.
-
-Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Mo`, and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the `MoNbTa/csro/` directory in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024). For the second file, it can be generated and modified following [another GitHub repository](https://github.com/shuozhixu/Modelling_2024).
-
-Then we determine the effect of chemical potential differences on WC parameters. Again, use the opposite values.
+Then we determine the effect of CPDs on WC parameters and acceptance rates. Again, use the opposite values.
 
 ### HCP HfTiZr
 
-First, run bybrid MD/MC simulations in SGC ensemble using `lmp_sgc.in` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the directory `HfTiZr/csro/` in this GitHub repository.
-
-Then determine the two chemical potential differences we provide in lines 10 and 11 of `lmp_sgc.in` that would lead to an equal-molar HfTiZr, as a function of temperature, cell size, or first element.
-
-Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Hf`, and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the `HfTiZr/csro/` directory in this GitHub repository. For the second file, we first run `atomsk_Hf.sh` in the `HfTiZr/pure_metals/` directory in [another GitHub repository](https://github.com/shuozhixu/CMS-EAM_2025) to generate a new file `data.Hf`. Then we modify the file `data.Hf`:
+Run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `data.Hf`, and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. The first file can be found in the `HfTiZr/csro/` directory in this GitHub repository. For the second file, we first run `atomsk_Hf.sh` in the `HfTiZr/pure_metals/` directory in [another GitHub repository](https://github.com/shuozhixu/CMS-EAM_2025) to generate a new file `data.Hf`. Then we modify the file `data.Hf`:
 
 - Line 4. Change the first number `1` to `3`
 - Line 12 contains the atomic atomic mass (also known as atomic weight) of Hf. Add two lines after it, i.e.,
@@ -142,13 +151,7 @@ Second, run hybrid MD/MC simulations in VC-SGC ensemble using `lmp_vcsgc.in`, `d
 		
 		Atoms # atomic
 
-Then we determine the effect of chemical potential differences on WC parameters. Again, use the opposite values.
-
-## The third question
-
-We will compare the WC parameters obtained through chemical potential differences calculated at different temperatures with the WC parameters obtained through [the NPT method](https://github.com/shuozhixu/CMS-EAM_2025).
-
-For CoCrNi, MoNbTa, and HfTiZr, we will test different chemical potential differences calculated at many temperatures.
+Then we determine the effect of CPDs on WC parameters and acceptance rates. Again, use the opposite values.
 
 <!--For each of the other 18 BCC alloys, we will test chemical potential differences calculated at 300 K and 1500 K, respectively.
 
@@ -183,6 +186,12 @@ Then, modify the file `lmp_vcsgc.in` in the `MoNbTa/csro/` directory in [another
 - Change the two chemical potential differences in lines 10 and 11 to the opposite of the values identified earlier
 
 Next, run LAMMPS simulation using `lmp_vcsgc.in`, `data.Nb` and `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`. Again, when necessary, modify the batch file to include the correct input file name.-->
+
+## The third question
+
+To answer the third question, we will look into 10 more BCC MEAs, all of which were studied in [a previous project](https://github.com/shuozhixu/CMS-EAM_2025).
+
+Th answer is yes, see the CPDs for the 12 MEAs (including CoCrNi, MoNbTa, and HfTiZr) in the file `mu-1500K.txt` in this GitHub repository. They were calculated at 1500 K using a cell size of 10, using the code in [another GitHub repository](https://github.com/BlacklightCraft/nem-explorer). This result highlights the need to calculate the CPDs for each alloy.
 
 ## Reference
 
