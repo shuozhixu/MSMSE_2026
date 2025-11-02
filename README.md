@@ -4,7 +4,7 @@
 
 In the literature, there are mainly two ways to build the chemical short-range order (CSRO) structures in non-dilute random alloys:
 
-- In the first method, a hybrid molecular dynamics (MD) / Monte Carlo (MC) simulation in a variance constrained semi-grand canonical (VC-SGC) ensemble is conducted to yield the CSRO structure. This approach was proposed by [Sadigh and Erhart](https://doi.org/10.1103/PhysRevB.86.134204). The chemical potenetial differences (CPDs) among elements, which are needed in the VC-SGC simulation, were calculated (i) in hybrid MD/MC simulations in semi-grand canonical (SGC) ensemble by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044) and [Xu et al.](http://dx.doi.org/10.1063/5.0116898), among others, or (ii) using the extended Widom's potential distribution method, developed by [Sindzingre et al.](https://doi.org/10.1016/0009-2614(87)87294-9) based on [Widom's original method](https://doi.org/10.1021/j100395a005). Let's denote this method as the SGC method.
+- In the first method, a hybrid molecular dynamics (MD) / Monte Carlo (MC) simulation in a variance constrained semi-grand canonical (VC-SGC) ensemble is conducted to yield the CSRO structure. This approach was proposed by [Sadigh and Erhart](https://doi.org/10.1103/PhysRevB.86.134204). The chemical potenetial differences (CPDs) among elements, which are needed in the VC-SGC simulation, were calculated (i) in hybrid MD/MC simulations in semi-grand canonical (SGC) ensemble by [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044) and [Xu et al.](http://dx.doi.org/10.1063/5.0116898), among others, using brute force or (ii) by the extended Widom's potential distribution method, developed by [Sindzingre et al.](https://doi.org/10.1016/0009-2614(87)87294-9) based on [Widom's original method](https://doi.org/10.1021/j100395a005). Let's denote this method as the SGC method.
 - In the second method, a hybrid MD/MC simulation in NPT ensemble is conducted until the system energy converges. [Li et al.](https://doi.org/10.1038/s41524-020-0339-0) and [Zheng et al.](https://doi.org/10.1038/s41524-023-01046-z), among others, attempted one MC swap after each MD step, while [Antillon et al.](https://doi.org/10.1016/j.actamat.2020.02.041), [Huang et al.](https://doi.org/10.1016/j.matdes.2021.109560), and [Chen et al.](https://doi.org/10.1038/s41467-021-25264-5), among others, attempted multiple MC steps every multiple MD steps. Let's denote this method as the NPT method.
 
 The NPT method is more accurate, but it takes a long time for the energy to converge. The SGC method is much faster, but identifying the CPDs can be tricky and costly. One way to identify the CPDs is through brute force, e.g., see [Utt et al.](https://doi.org/10.1016/j.actamat.2019.12.031) and [Jian et al.](http://dx.doi.org/10.1016/j.actamat.2020.08.044)
@@ -12,19 +12,19 @@ The NPT method is more accurate, but it takes a long time for the energy to conv
 [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385) combined the two methods, following three steps:
 
 - The NPT method was first employed to generate a structure with some CSRO
-- The CPDs of the partially CSRO structure were calculated using the extended Widom's method.
+- The CPDs of the CSRO structure were calculated using the extended Widom's method.
 - The CPDs are then adopted in VC-SGC simulations to obtain the final CSRO structure.
 
 They found that the NPT method and the combined method yielded similar Warren-Cowley (WC) parameters.
 
 This project aims to answer the following three questions:
 
-- How do parameters, including the temperature, cell size, and choice of the first element, affect the CPDs?
+- How do parameters, including the temperature, cell size, and choice of the first element, affect the CPDs that are calculated by brute force?
 - If the parameters affect CPDs strongly, does it matter which CPDs are used in subsequent VC-SGC ensemble to generate the CSRO structures?
 	- For example, to generate CSRO structures at 300 K, should we use the CPDs obtained at 300 K or 1500 K?
 		- [Chu et al.](https://doi.org/10.1016/j.actamat.2023.119385) used the CPDs obtained at 300 K
 		- [Xu et al.](http://dx.doi.org/10.1063/5.0116898) used the CPDs obtained at 1500 K
-- Are our answers to the first two questions applicable to other alloys?
+- Do our answers to the first two questions hold for other alloys?
 
 This project will focus on three alloys, face-centered cubic (FCC) CoCrNi,  body-centered cubic (BCC) MoNbTa, and hexagonal close-packed (HCP) HfTiZr. Two embedded-atom method (EAM) potentials are used. The first one is for CoCrNi, `CoCrNi.lammps.eam`, which is in [another GitHub repository](https://github.com/shuozhixu/Modelling_2024). The second one is for all other alloys, `HfMoNbTaTiVWZr_Mubassira2025.eam.alloy`, which can be found in [a third GitHub repository](https://github.com/shuozhixu/CMS-EAM_2025).
 
@@ -54,8 +54,6 @@ Once the `sh` run is finished, we will find a file `lmp_mpi` in the `lammps_mbmc
 Jobs on OSCER can be submitted using sbatch files from [LAMMPSatOU](https://github.com/ANSHURAJ11/LAMMPSatOU); those on Bridges-2 can be submitted using `lmp_psc.batch` in this GitHub repository.
 
 ## The first question
-
-We will focus on CoCrNi, MoNbTa, and HfTiZr.
 
 ### FCC CoCrNi
 
