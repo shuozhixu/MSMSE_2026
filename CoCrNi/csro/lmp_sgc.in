@@ -1,5 +1,5 @@
 # general variables
-variable	temperature equal 1500 #change this to the temperature of interest
+variable	temperature equal 300 #change this to the temperature of interest
 variable	size equal 20 #change this to the cell size of interest
 variable	nMDMC equal 30000 
 
