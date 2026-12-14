@@ -51,13 +51,21 @@ run             ${nMDMC}
 group Ni type 1
 group Co type 2
 group Cr type 3
-#group Fe type 3
-#group Cu type 4
 
 variable fNi equal count(Ni)/atoms
 variable fCo equal count(Co)/atoms
 variable fCr equal count(Cr)/atoms
-#variable fFe equal count(Fe)/atoms
-#variable fCu equal count(Cu)/atoms
 
-print "${MUCo} ${MUCr} ${fNi} ${fCo}  ${fCr}" append statistics.dat
+# ---- average over the last nAvg steps ----
+variable	nAvg equal 10000          # average the composition over the last nAvg steps
+variable	nEvery equal 20           # sample every nEvery steps (same as nMD)
+variable        nRepeat equal ${nAvg}/${nEvery}
+variable        avgStart equal ${nMDMC}-${nAvg}
+fix             avgcomp all ave/time ${nEvery} ${nRepeat} ${nMDMC} v_fNi v_fCo v_fCr start ${avgStart}
+
+# composition averaged over the last nAvg steps
+variable        avgNi equal f_avgcomp[1]
+variable        avgCo equal f_avgcomp[2]
+variable        avgCr equal f_avgcomp[3]
+
+print "${MUCo} ${MUCr} ${avgNi} ${avgCo}  ${avgCr}" append statistics.dat
