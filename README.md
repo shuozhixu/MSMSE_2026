@@ -197,4 +197,4 @@ Answering this question requires taking steps very similar to that for the secon
 
 If you use any files from this GitHub repository, please cite
 
-- Wu-Rong Jian, Zhuocheng Xie, Shuozhi Xu, Yanqing Su, Xiaohu Yao, Irene J. Beyerlein, [Effects of lattice distortion and chemical short-range order on the mechanisms of deformation in medium entropy alloy CoCrNi](http://dx.doi.org/10.1016/j.actamat.2020.08.044), Acta Mater. 199 (2020) 352--369
+- Subah Mubassira, Edwin Antillon, Shuozhi Xu, [On the chemical potential difference-aided method for generating chemical short-range order structures](https://doi.org/10.1088/1361-651X/aec6bd), Modelling Simul. Mater. Sci. Eng. (in press)
