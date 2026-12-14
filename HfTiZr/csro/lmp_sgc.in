@@ -51,13 +51,21 @@ run             ${nMDMC}
 group Hf type 1
 group Ti type 2
 group Zr type 3
-#group Fe type 3
-#group Cu type 4
 
 variable fHf equal count(Hf)/atoms
 variable fTi equal count(Ti)/atoms
 variable fZr equal count(Zr)/atoms
-#variable fFe equal count(Fe)/atoms
-#variable fCu equal count(Cu)/atoms
 
-print "${MUTi} ${MUZr} ${fHf} ${fTi} ${fZr}" append statistics.dat
+# ---- average over the last nAvg steps ----
+variable	nAvg equal 10000          # average the composition over the last nAvg steps
+variable	nEvery equal 20           # sample every nEvery steps (same as nMD)
+variable        nRepeat equal ${nAvg}/${nEvery}
+variable        avgStart equal ${nMDMC}-${nAvg}
+fix             avgcomp all ave/time ${nEvery} ${nRepeat} ${nMDMC} v_fHf v_fTi v_fZr start ${avgStart}
+
+# composition averaged over the last nAvg steps
+variable        avgHf equal f_avgcomp[1]
+variable        avgTi equal f_avgcomp[2]
+variable        avgZr equal f_avgcomp[3]
+
+print "${MUTi} ${MUZr} ${avgHf} ${avgTi} ${avgZr}" append statistics.dat
