@@ -40,21 +40,11 @@ velocity	all create temperature 32456781 dist gaussian #choose a random number
 fix 1 all npt temp ${temperature} ${temperature} 0.1 iso 0 0 0.5
 fix 2 all atom/swap ${nMD} ${swapsPerMD} ${seed} ${temperature} semi-grand yes types 1 2 3 mu 0 ${MUCo} ${MUCr}
 
-# set up output
-thermo		10
-thermo_style	custom step cpu temp atoms etotal  pe ke  press lx ly lz f_2[1] f_2[2]		
-thermo_modify	flush yes
-dump 		1 all custom 1000 sgc.*.dump id type x y z
-
-run             ${nMDMC}
-
-group Ni type 1
-group Co type 2
-group Cr type 3
-
-variable fNi equal count(Ni)/atoms
-variable fCo equal count(Co)/atoms
-variable fCr equal count(Cr)/atoms
+# ---- composition: live fractions (updated every step) ----
+compute         typecount all count/type atom
+variable        fNi equal c_typecount[1]/atoms
+variable        fCo equal c_typecount[2]/atoms
+variable        fCr equal c_typecount[3]/atoms
 
 # ---- average over the last nAvg steps ----
 variable	nAvg equal 10000          # average the composition over the last nAvg steps
@@ -62,6 +52,14 @@ variable	nEvery equal 20           # sample every nEvery steps (same as nMD)
 variable        nRepeat equal ${nAvg}/${nEvery}
 variable        avgStart equal ${nMDMC}-${nAvg}
 fix             avgcomp all ave/time ${nEvery} ${nRepeat} ${nMDMC} v_fNi v_fCo v_fCr start ${avgStart}
+
+# set up output
+thermo		10
+thermo_style	custom step cpu temp atoms etotal  pe ke  press lx ly lz f_2[1] f_2[2] v_fNi v_fCo v_fCr
+thermo_modify	flush yes
+dump 		1 all custom 1000 sgc.*.dump id type x y z
+
+run             ${nMDMC}
 
 # composition averaged over the last nAvg steps
 variable        avgNi equal f_avgcomp[1]
