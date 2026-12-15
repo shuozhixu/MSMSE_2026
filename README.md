@@ -197,4 +197,4 @@ Answering this question requires taking steps very similar to that for the secon
 
 If you use any files from this GitHub repository, please cite
 
-- Subah Mubassira, Edwin Antillon, Shuozhi Xu, [On the chemical potential difference-aided method for generating chemical short-range order structures](https://doi.org/10.1088/1361-651X/aec6bd), Modelling Simul. Mater. Sci. Eng. (in press)
+- Subah Mubassira, Edwin Antillon, Shuozhi Xu, [On the chemical potential difference-aided method for generating chemical short-range order structures](https://doi.org/10.1088/1361-651X/aec6bd), Modelling Simul. Mater. Sci. Eng. 34 (2026) 085024
